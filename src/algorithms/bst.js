@@ -178,35 +178,41 @@ export function bstSearchSteps(root, key) {
   const steps = [];
   const path = [];
   let curr = root;
-  let comparisons = 0;
+  const keys = [];
+  const snapshot = (missing = false) => ({
+    target: key, current: path.at(-1), keys: [...keys], missing,
+  });
 
   while (curr) {
     path.push(curr.id);
-    comparisons++;
+    keys.push(curr.key);
     if (curr.key === key) {
       steps.push({
         ...layoutTreeFor3D(root, { found: curr.id, active: path }),
+        search: snapshot(),
         line: 1,
         message: `Found ${key}!`,
-        stats: { Comparisons: comparisons, "Tree Nodes": countNodes(root) },
+        stats: { Comparisons: keys.length, "Tree Nodes": countNodes(root) },
       });
       return steps;
     }
     const goLeft = key < curr.key;
     steps.push({
       ...layoutTreeFor3D(root, { active: [...path] }),
+      search: snapshot(),
       line: goLeft ? 2 : 3,
       message: `${key} ${goLeft ? "<" : ">"} ${curr.key} -> go ${goLeft ? "LEFT" : "RIGHT"}`,
-      stats: { Comparisons: comparisons, "Tree Nodes": countNodes(root) },
+      stats: { Comparisons: keys.length, "Tree Nodes": countNodes(root) },
     });
     curr = goLeft ? curr.left : curr.right;
   }
 
   steps.push({
     ...layoutTreeFor3D(root, { active: path }),
+    search: snapshot(true),
     line: 1,
     message: `Reached NULL -> ${key} is not in the BST.`,
-    stats: { Comparisons: comparisons, "Tree Nodes": countNodes(root) },
+    stats: { Comparisons: keys.length, "Tree Nodes": countNodes(root) },
   });
   return steps;
 }
