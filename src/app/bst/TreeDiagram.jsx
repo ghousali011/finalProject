@@ -43,8 +43,8 @@ export default function TreeDiagram({ step }) {
   return (
     <div ref={viewport} className="overflow-auto rounded-xl bg-[var(--base)]" style={{ maxHeight: 480 }}>
       <svg role="img" aria-label={`Binary search tree. Root ${step.nodes[0].label}. ${step.message}`}
-        viewBox={`0 0 ${width} ${height}`} className="mx-auto block w-full"
-        style={{ minWidth: width * 0.72, maxWidth: width * 1.35 }}>
+        viewBox={`0 0 ${width} ${height}`} className="bst-diagram mx-auto block w-full"
+        style={{ minWidth: width * 0.72, maxWidth: width * 1.35, maxHeight: height <= 256 && width <= 600 ? "clamp(205px, 100dvh - 334px, 340px)" : undefined }}>
         {edges.map(({ fromId, toId, active }) => {
           const a = points.get(fromId);
           const b = points.get(toId);

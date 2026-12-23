@@ -119,7 +119,7 @@ export default function BstPage() {
   }
 
   const controls = (
-    <div className="space-y-3">
+    <div className="bst-controls">
       <form onSubmit={buildFromInput} className="flex flex-wrap items-center gap-2 text-sm">
         <label htmlFor="bst-values">Insertion order</label>
         <input id="bst-values" value={values} onChange={event => setValues(event.target.value)}
@@ -161,70 +161,37 @@ export default function BstPage() {
         <button
           type="button"
           onClick={() => handleReset()}
-          className="ml-auto flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/50"
+          className="flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/50"
         >
           <RotateCcw className="h-3.5 w-3.5" /> Reset BST
         </button>
-      </div>
-
-      <div className="flex flex-wrap gap-1.5">
-        <button
-          type="button"
-          onClick={() => handleTraversal("inorder")}
-          className="rounded-lg border border-violet-400/40 bg-violet-500/15 px-2.5 py-1 text-xs font-medium text-violet-200 hover:bg-violet-500/25"
-        >
-          In-Order
-        </button>
-        <button
-          type="button"
-          onClick={() => handleTraversal("preorder")}
-          className="rounded-lg border border-violet-400/40 bg-violet-500/15 px-2.5 py-1 text-xs font-medium text-violet-200 hover:bg-violet-500/25"
-        >
-          Pre-Order
-        </button>
-        <button
-          type="button"
-          onClick={() => handleTraversal("postorder")}
-          className="rounded-lg border border-violet-400/40 bg-violet-500/15 px-2.5 py-1 text-xs font-medium text-violet-200 hover:bg-violet-500/25"
-        >
-          Post-Order
-        </button>
-        <button
-          type="button"
-          onClick={() => handleExtremum("min")}
-          className="rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1 text-xs text-slate-200 hover:border-cyan-400/50"
-        >
-          Tree Min
-        </button>
-        <button
-          type="button"
-          onClick={() => handleExtremum("max")}
-          className="rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1 text-xs text-slate-200 hover:border-cyan-400/50"
-        >
-          Tree Max
-        </button>
-        <button
-          type="button"
-          onClick={() => handleNeighbor("successor")}
-          className="rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1 text-xs text-slate-200 hover:border-cyan-400/50"
-        >
-          Successor(Key)
-        </button>
-        <button
-          type="button"
-          onClick={() => handleNeighbor("predecessor")}
-          className="rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1 text-xs text-slate-200 hover:border-cyan-400/50"
-        >
-          Predecessor(Key)
-        </button>
+        <select aria-label="Tree operations" value="" onChange={event => {
+          const action = event.target.value;
+          if (["min", "max"].includes(action)) handleExtremum(action);
+          else if (["successor", "predecessor"].includes(action)) handleNeighbor(action);
+          else handleTraversal(action);
+        }}>
+          <option disabled value="">More operations</option>
+          <optgroup label="Traversal">
+            <option value="inorder">In-Order</option>
+            <option value="preorder">Pre-Order</option>
+            <option value="postorder">Post-Order</option>
+          </optgroup>
+          <optgroup label="Find">
+            <option value="min">Tree Min</option>
+            <option value="max">Tree Max</option>
+            <option value="successor">Successor of key</option>
+            <option value="predecessor">Predecessor of key</option>
+          </optgroup>
+        </select>
       </div>
     </div>
   );
 
   const stage = (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <span>↙ Smaller keys go left · Larger keys go right ↘</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span>Left &lt; Parent &lt; Right</span>
         <div className="switcher w-44">
           <button aria-pressed={!show3D} onClick={() => setShow3D(false)}>Tree</button>
           <button aria-pressed={show3D} onClick={() => setShow3D(true)}>3D</button>
@@ -254,7 +221,7 @@ export default function BstPage() {
   return (
     <ModuleLayout
       title="Binary Search Tree (BST)"
-      subtitle="The first key becomes the root. Search for a key, then press Play or step through each comparison."
+      subtitle="Start at the root. Search for a key, then press Play to follow the branches."
       badge="Module 3"
       controls={controls}
       stage={stage}

@@ -136,8 +136,58 @@ button:not(:disabled):hover { filter: brightness(1.13); border-color: var(--acce
     flex-shrink: 0;
   }
   .rail[data-compact=true] nav a { justify-content: center; min-height: 42px; }
-  .rail[data-compact=true] nav div { padding-top: 8px; margin-top: 8px; border-top: 1px solid var(--stroke); }
+  .rail[data-compact=true] nav > div { padding-top: 8px; margin-top: 8px; border-top: 1px solid var(--stroke); }
 }
 @media (max-width: 950px) {
   .rail nav.expanded { right: auto; width: min(280px, 90vw); border-radius: 0 0 14px 0; }
+}
+
+.module-icons { display: none; }
+.module-picker, .picker-row label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 0;
+}
+.module-picker { margin-top: 18px; }
+.module-picker span { padding-left: 4px; }
+.module-picker select, .settings select, .picker-row input, .picker-row button {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--stroke);
+  border-radius: 9px;
+  background: var(--base);
+  color: var(--ink);
+  font: 500 13px system-ui;
+  padding: 8px;
+}
+.module-picker select, .settings select, .picker-row button { cursor: pointer; }
+.module-picker select:has(option:checked:not(:disabled)) {
+  background-color: var(--tint) !important;
+  border-color: var(--accent) !important;
+}
+.picker-row, .bst-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; }
+.picker-row label { flex: 1 1 135px; }
+.picker-row label:nth-child(2) { flex-grow: 2; flex-basis: 210px; }
+.bst-controls { align-items: center; }
+.bst-controls form { flex: 1 1 365px; min-width: 0; }
+.bst-controls [role=alert] { order: 1; width: 100%; }
+@media (min-width: 951px) {
+  .rail[data-compact=true] .module-picker { display: none; }
+  .rail[data-compact=true] .module-icons { display: block; margin: 0; border: none; padding: 0; }
+  .rail[data-compact=false] .brand { font-size: 18px; gap: 6px; padding-left: 2px; }
+}
+
+/* Keep playback below the tree so the last level is never covered. */
+.workspace:has(.bst-diagram) .dock { position: static; }
+@media (min-width: 951px) and (max-height: 800px) {
+  main > div:has(.bst-controls) { padding-block: 10px; }
+  main > div:has(.bst-controls) > * { margin-bottom: 8px; }
+  main > div:has(.bst-controls) .crumb { display: none; }
+  .settings:has(.bst-controls) { padding: 8px; }
+  .bst-controls { gap: 6px; }
+  .stage:has(.bst-diagram) { padding: 6px; }
+  .stage:has(.bst-diagram) > div > div { margin-bottom: 4px; }
 }
