@@ -6,7 +6,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { makeTextSprite, clearGroup } from "./threeHelpers";
 
 const STATE_COLORS = {
-  default: { color: 0x0ea5e9, emissive: 0x0369a1 },
+  default: { color: 0x8372ff, emissive: 0x4736b9 },
   comparing: { color: 0xf59e0b, emissive: 0xb45309 },
   swapping: { color: 0xec4899, emissive: 0x9d174d },
   pivot: { color: 0xa855f7, emissive: 0x6b21a8 },
@@ -74,7 +74,7 @@ export default function ArrayBars3D({
 
     // Studio neon lighting
     scene.add(new THREE.AmbientLight(0xcbd5e1, 1.25));
-    const keyLight = new THREE.DirectionalLight(0x38bdf8, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xd9d6ff, 2.2);
     keyLight.position.set(6, 12, 8);
     scene.add(keyLight);
     const rimLight = new THREE.PointLight(0xec4899, 10, 30);
@@ -82,7 +82,7 @@ export default function ArrayBars3D({
     scene.add(rimLight);
 
     // Stage floor grid
-    const stageGrid = new THREE.GridHelper(20, 20, 0x22d3ee, 0x1e293b);
+    const stageGrid = new THREE.GridHelper(20, 20, 0x7c6cf4, 0x1e293b);
     stageGrid.position.y = 0;
     stageGrid.material.opacity = 0.35;
     stageGrid.material.transparent = true;
@@ -165,7 +165,7 @@ export default function ArrayBars3D({
               ? "#f59e0b"
               : role === "sorted"
               ? "#10b981"
-              : "#38bdf8",
+              : "#9585ff",
         });
         label.position.set(x, normHeight + 0.55, 0);
         barsGroup.add(label);

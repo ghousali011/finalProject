@@ -1,37 +1,3 @@
-/* Clean Light Theme overrides separated from Tailwind entry file */
-html[data-theme="light"],
-html[data-theme="light"] body {
-  background: radial-gradient(circle at 15% 10%, #e0f2fe 0%, #f1f5f9 48%, #e2e8f0 100%);
-  color: #0f172a;
-}
-
-html[data-theme="light"] header {
-  background: rgba(255, 255, 255, 0.9) !important;
-  border-color: rgba(14, 116, 144, 0.22) !important;
-}
-
-html[data-theme="light"] footer {
-  background: rgba(255, 255, 255, 0.85) !important;
-  color: #475569 !important;
-  border-color: rgba(14, 116, 144, 0.18) !important;
-}
-
-html[data-theme="light"] .cyber-panel {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
-}
-
-html[data-theme="light"] .cyber-panel-bright {
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(14, 165, 233, 0.35);
-  box-shadow: 0 10px 30px rgba(14, 116, 144, 0.1);
-}
-
-html[data-theme="light"] .neon-text-cyan {
-  text-shadow: none;
-}
-
 html[data-theme="light"] .text-white {
   color: #0f172a !important;
 }
@@ -53,7 +19,7 @@ html[data-theme="light"] .text-cyan-300,
 html[data-theme="light"] .text-sky-100,
 html[data-theme="light"] .text-sky-200,
 html[data-theme="light"] .text-sky-300 {
-  color: #0369a1 !important;
+  color: #4935ae !important;
 }
 
 html[data-theme="light"] .text-emerald-100,

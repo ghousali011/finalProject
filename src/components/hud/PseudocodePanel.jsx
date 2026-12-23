@@ -18,8 +18,8 @@ export default function PseudocodePanel({ title = "Algorithm Pseudocode", lines 
               key={idx}
               className={`flex items-start gap-2.5 rounded-lg px-2.5 py-1 transition-all duration-150 ${
                 isActive
-                  ? "border border-cyan-400/50 bg-cyan-500/20 text-cyan-100 shadow-[0_0_16px_rgba(34,211,238,0.2)]"
-                  : "border border-transparent text-slate-400"
+                  ? "active-line border"
+                  : "border border-transparent text-slate-300"
               }`}
             >
               <span className="w-4 shrink-0 select-none text-right text-[10px] text-slate-500">

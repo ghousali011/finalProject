@@ -26,7 +26,6 @@ const MODULES = [
     icon: BarChart3,
     description:
       "3D animated pillars for Bubble, Selection, Insertion, Merge, Hybrid Merge, Quick, Heap, Shell, Counting, Radix & Bucket Sort plus Linear & Binary Search.",
-    accent: "from-cyan-500/20 to-sky-500/10 border-cyan-400/40",
   },
   {
     href: "/linear",
@@ -36,7 +35,6 @@ const MODULES = [
     icon: Link2,
     description:
       "3D memory capsules showing live next/prev pointer rewiring for Singly & Doubly Linked Lists, plus Array and Linked-List Stack & Queue.",
-    accent: "from-emerald-500/20 to-teal-500/10 border-emerald-400/40",
   },
   {
     href: "/bst",
@@ -46,7 +44,6 @@ const MODULES = [
     icon: GitFork,
     description:
       "Interactive 3D tree canvas with Insert, Search, Delete (0, 1, 2 children), Min/Max, Successor/Predecessor, and In/Pre/Post-Order traversals.",
-    accent: "from-violet-500/20 to-indigo-500/10 border-violet-400/40",
   },
   {
     href: "/complexity",
@@ -56,7 +53,6 @@ const MODULES = [
     icon: TrendingUp,
     description:
       "Interactive Big-O growth comparator (O(1) to O(n²)) and animated MergeSort recursion tree with live call-stack frames.",
-    accent: "from-amber-500/15 to-orange-500/5 border-amber-400/30",
   },
   {
     href: "/selection",
@@ -66,7 +62,6 @@ const MODULES = [
     icon: Crosshair,
     description:
       "3D step-by-step QuickSelect partitioning and deterministic Median-of-Medians (groups of 5) pivot selection.",
-    accent: "from-rose-500/15 to-pink-500/5 border-rose-400/30",
   },
   {
     href: "/hashing",
@@ -76,7 +71,6 @@ const MODULES = [
     icon: Hash,
     description:
       "Modular & Universal Hashing h(a,b)(x) with Chaining (linked buckets) and Open Addressing (Linear/Quadratic probing) plus live load factor.",
-    accent: "from-sky-500/15 to-blue-500/5 border-sky-400/30",
   },
   {
     href: "/rb-tree",
@@ -86,7 +80,6 @@ const MODULES = [
     icon: GitBranch,
     description:
       "3D self-balancing Crimson/Obsidian nodes showing Left/Right rotations, Uncle-Red recoloring, Triangle/Line cases, and RB-Delete fixup.",
-    accent: "from-red-500/15 to-rose-500/5 border-red-400/30",
   },
   {
     href: "/graphs",
@@ -96,7 +89,6 @@ const MODULES = [
     icon: Share2,
     description:
       "Interactive 3D graph canvas synced with Adjacency Matrix & List, running DFS (discovery/finish times, edge types, Topological Sort) & BFS (shortest path, Bipartite check).",
-    accent: "from-fuchsia-500/15 to-purple-500/5 border-fuchsia-400/30",
   },
   {
     href: "/mst",
@@ -106,7 +98,6 @@ const MODULES = [
     icon: Network,
     description:
       "3D weighted graph animating Prim's algorithm (cut & key updates) and Kruskal's algorithm with live Union-Find (Disjoint-Set) cycle detection.",
-    accent: "from-teal-500/15 to-emerald-500/5 border-teal-400/30",
   },
 ];
 
@@ -124,26 +115,24 @@ export default function HomePage() {
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-200">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>CSC 200 Final Project • Interactive 3D Study Lab</span>
+              <span>CSC 200 · Interactive lab</span>
             </div>
 
             <h1 className="neon-text-cyan text-3xl font-extrabold tracking-tight text-white md:text-5xl">
-              Watch Data Structures &amp; Algorithms{" "}
-              <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-emerald-300 bg-clip-text text-transparent">
-                Come Alive in 3D
+              Explore algorithms{" "}
+              <span className="highlight">
+                in 3D
               </span>
             </h1>
 
             <p className="max-w-2xl text-sm leading-relaxed text-slate-300 md:text-base">
-              Built with clean Next.js, Three.js, and Framer Motion so anyone can explore
-              every sorting swap, linked-list pointer, tree rotation, hash probe, and graph
-              traversal step by step in real time.
+              Step through a sort, rotate a tree or trace a graph. Follow the code as each data structure changes.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/sorting"
-                className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/60 bg-cyan-500/25 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(34,211,238,0.3)] transition hover:bg-cyan-500/35"
+                className="launch inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
               >
                 Launch Sorting 3D
                 <ArrowRight className="h-4 w-4" />
@@ -183,10 +172,10 @@ export default function HomePage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-bold text-white">
-            All 9 Interactive Course Modules
+            Course modules
           </h2>
           <span className="text-xs text-slate-400">
-            Click any module to open its 3D visualizer, pseudocode tracker &amp; step controls
+            9 interactive lessons
           </span>
         </div>
 
@@ -202,7 +191,7 @@ export default function HomePage() {
               >
                 <Link
                   href={mod.href}
-                  className={`cyber-panel group flex h-full flex-col justify-between rounded-2xl border bg-gradient-to-br p-5 transition duration-200 hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(34,211,238,0.22)] ${mod.accent}`}
+                  className="course cyber-panel group flex h-full flex-col justify-between rounded-2xl p-5 transition hover:-translate-y-1"
                 >
                   <div>
                     <div className="mb-3 flex items-center justify-between">

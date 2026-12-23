@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import { useState } from "react";
+import { Layers, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import PlaybackBar from "./PlaybackBar";
 import PseudocodePanel from "./PseudocodePanel";
@@ -17,9 +20,11 @@ export default function ModuleLayout({
   complexity = {},
   extraTelemetry = [],
 }) {
+  const [inspect, setInspect] = useState(false);
+  const hasCode = pseudocodeLines.length > 0;
   return (
     <div className="relative z-10 mx-auto max-w-[1440px] space-y-4 px-4 py-5">
-      {/* Header */}
+      <div className="crumb"><Link href="/">Learn DSA</Link><ChevronRight size={15}/><span>{title}</span></div>
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -27,7 +32,8 @@ export default function ModuleLayout({
         className="flex flex-wrap items-center justify-between gap-3"
       >
         <div>
-          <div className="flex items-center gap-2.5">
+          <div className="lesson-title flex flex-wrap items-center gap-2.5">
+            <Layers size={38}/>
             <h1 className="neon-text-cyan text-2xl font-bold tracking-tight text-white">
               {title}
             </h1>
@@ -40,28 +46,32 @@ export default function ModuleLayout({
       </motion.div>
 
       {/* Top Controls Bar */}
-      {controls && <div className="cyber-panel rounded-2xl p-4">{controls}</div>}
+      {controls && <div className="settings cyber-panel rounded-2xl p-4">{controls}</div>}
 
       {/* Main 3D / Visual Stage + Right Telemetry/Pseudocode Deck */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-8">
-          <div className="cyber-panel-bright relative overflow-hidden rounded-2xl p-3">
+      <div className="workspace">
+        <div className="space-y-4 min-w-0">
+          <div className="stage cyber-panel-bright relative overflow-auto rounded-2xl p-3">
             {stage}
           </div>
           {player && <PlaybackBar player={player} />}
         </div>
 
-        <div className="space-y-4 lg:col-span-4">
-          <TelemetryCard
-            complexity={complexity}
-            stats={player?.currentStep?.stats || {}}
-            extra={extraTelemetry}
-          />
-          {pseudocodeLines.length > 0 && (
-            <PseudocodePanel
-              title={pseudocodeTitle}
-              lines={pseudocodeLines}
-              activeLine={player?.currentStep?.line ?? -1}
+        <div className="inspector cyber-panel">
+          {hasCode && (
+            <div className="switcher">
+              <button aria-pressed={!inspect} onClick={() => setInspect(false)}>Pseudocode</button>
+              <button aria-pressed={inspect} onClick={() => setInspect(true)}>Inspector</button>
+            </div>
+          )}
+          {hasCode && !inspect ? (
+            <PseudocodePanel title={pseudocodeTitle} lines={pseudocodeLines}
+              activeLine={player?.currentStep?.line ?? -1} />
+          ) : (
+            <TelemetryCard
+              complexity={complexity}
+              stats={player?.currentStep?.stats || {}}
+              extra={extraTelemetry}
             />
           )}
         </div>

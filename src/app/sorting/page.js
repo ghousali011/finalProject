@@ -248,7 +248,7 @@ export default function SortingAndSearchingPage() {
       {/* Color Legend */}
       <div className="flex flex-wrap items-center gap-4 px-2 pt-1 text-[11px] text-slate-300">
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm bg-sky-500" /> Unsorted
+          <span className="h-2.5 w-2.5 rounded-sm bg-indigo-500" /> Unsorted
         </span>
         <span className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" /> Comparing / Reading

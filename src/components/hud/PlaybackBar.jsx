@@ -32,7 +32,7 @@ export default function PlaybackBar({ player }) {
   const maxIdx = Math.max(0, totalSteps - 1);
 
   return (
-    <div className="cyber-panel rounded-2xl p-3.5">
+    <div className="dock cyber-panel rounded-2xl p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Transport buttons */}
         <div className="flex items-center gap-2">
@@ -55,7 +55,7 @@ export default function PlaybackBar({ player }) {
           </button>
           <button
             type="button"
-            onClick={togglePlay}
+            data-play onClick={togglePlay}
             disabled={totalSteps <= 1}
             className="flex items-center gap-1.5 rounded-xl border border-cyan-400/60 bg-cyan-500/20 px-4 py-2 text-xs font-semibold text-cyan-100 shadow-[0_0_20px_rgba(34,211,238,0.28)] transition hover:bg-cyan-500/30 disabled:opacity-40"
           >

@@ -1,6 +1,6 @@
 import "./globals.css";
 import "./light-theme.css";
-import AmbientBackdrop3D from "@/components/three/AmbientBackdrop3D";
+import "./studio.css";
 import Navbar from "@/components/Navbar";
 
 export const metadata = {
@@ -11,11 +11,16 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try {
+          if (localStorage.getItem("dsa-theme") === "light") document.documentElement.dataset.theme = "light";
+        } catch {}` }} />
+      </head>
       <body className="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
-        <AmbientBackdrop3D />
-        <div className="relative z-10 flex min-h-screen flex-col">
-          <Navbar />
+        <Navbar />
+        <div className="studio flex min-h-screen flex-col">
+
           <main className="flex-1">{children}</main>
           <footer className="border-t border-cyan-500/15 bg-[#040817]/70 py-4 text-center text-xs text-slate-400">
             Real-Time DSA 3D Visualizer • Ghous Muhammad (2025-CS-1) • CSC 200 (Sir Nazeef ul Haq) • UET Lahore
