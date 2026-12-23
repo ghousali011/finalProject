@@ -1,0 +1,111 @@
+/* Clean Light Theme overrides separated from Tailwind entry file */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background: radial-gradient(circle at 15% 10%, #e0f2fe 0%, #f1f5f9 48%, #e2e8f0 100%);
+  color: #0f172a;
+}
+
+html[data-theme="light"] header {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(14, 116, 144, 0.22) !important;
+}
+
+html[data-theme="light"] footer {
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: #475569 !important;
+  border-color: rgba(14, 116, 144, 0.18) !important;
+}
+
+html[data-theme="light"] .cyber-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .cyber-panel-bright {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  box-shadow: 0 10px 30px rgba(14, 116, 144, 0.1);
+}
+
+html[data-theme="light"] .neon-text-cyan {
+  text-shadow: none;
+}
+
+html[data-theme="light"] .text-white {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-slate-100,
+html[data-theme="light"] .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html[data-theme="light"] .text-slate-300,
+html[data-theme="light"] .text-slate-400,
+html[data-theme="light"] .text-slate-500 {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .text-cyan-100,
+html[data-theme="light"] .text-cyan-200,
+html[data-theme="light"] .text-cyan-300,
+html[data-theme="light"] .text-sky-100,
+html[data-theme="light"] .text-sky-200,
+html[data-theme="light"] .text-sky-300 {
+  color: #0369a1 !important;
+}
+
+html[data-theme="light"] .text-emerald-100,
+html[data-theme="light"] .text-emerald-200,
+html[data-theme="light"] .text-emerald-300 {
+  color: #047857 !important;
+}
+
+html[data-theme="light"] .text-amber-100,
+html[data-theme="light"] .text-amber-200,
+html[data-theme="light"] .text-amber-300 {
+  color: #b45309 !important;
+}
+
+html[data-theme="light"] .text-fuchsia-100,
+html[data-theme="light"] .text-fuchsia-200,
+html[data-theme="light"] .text-fuchsia-300,
+html[data-theme="light"] .text-violet-200,
+html[data-theme="light"] .text-violet-300,
+html[data-theme="light"] .text-purple-200 {
+  color: #6d28d9 !important;
+}
+
+html[data-theme="light"] .text-rose-100,
+html[data-theme="light"] .text-rose-200,
+html[data-theme="light"] .text-rose-300,
+html[data-theme="light"] .text-red-100 {
+  color: #be123c !important;
+}
+
+html[data-theme="light"] [class*="bg-slate-950"]:not(.stage-3d-canvas),
+html[data-theme="light"] [class*="bg-slate-900"]:not(.stage-3d-canvas) {
+  background-color: #f8fafc !important;
+}
+
+html[data-theme="light"] [class*="border-slate-700"],
+html[data-theme="light"] [class*="border-slate-800"] {
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] .stage-3d-canvas {
+  background: linear-gradient(160deg, #0b1630 0%, #102042 100%) !important;
+  border: 1px solid rgba(14, 116, 144, 0.35);
+}
+
+html[data-theme="light"] .stage-3d-canvas .text-slate-400 {
+  color: #cbd5e1 !important;
+}
