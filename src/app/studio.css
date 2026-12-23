@@ -142,8 +142,7 @@ button:not(:disabled):hover { filter: brightness(1.13); border-color: var(--acce
   .rail nav.expanded { right: auto; width: min(280px, 90vw); border-radius: 0 0 14px 0; }
 }
 
-.module-icons { display: none; }
-.module-picker, .picker-row label {
+.picker-row label {
   display: grid;
   gap: 6px;
   color: var(--muted);
@@ -151,9 +150,7 @@ button:not(:disabled):hover { filter: brightness(1.13); border-color: var(--acce
   font-weight: 600;
   min-width: 0;
 }
-.module-picker { margin-top: 18px; }
-.module-picker span { padding-left: 4px; }
-.module-picker select, .settings select, .picker-row input, .picker-row button {
+.settings select, .picker-row input, .picker-row button {
   min-width: 0;
   max-width: 100%;
   border: 1px solid var(--stroke);
@@ -163,11 +160,7 @@ button:not(:disabled):hover { filter: brightness(1.13); border-color: var(--acce
   font: 500 13px system-ui;
   padding: 8px;
 }
-.module-picker select, .settings select, .picker-row button { cursor: pointer; }
-.module-picker select:has(option:checked:not(:disabled)) {
-  background-color: var(--tint) !important;
-  border-color: var(--accent) !important;
-}
+.settings select, .picker-row button { cursor: pointer; }
 .picker-row, .bst-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; }
 .picker-row label { flex: 1 1 135px; }
 .picker-row label:nth-child(2) { flex-grow: 2; flex-basis: 210px; }
@@ -175,8 +168,6 @@ button:not(:disabled):hover { filter: brightness(1.13); border-color: var(--acce
 .bst-controls form { flex: 1 1 365px; min-width: 0; }
 .bst-controls [role=alert] { order: 1; width: 100%; }
 @media (min-width: 951px) {
-  .rail[data-compact=true] .module-picker { display: none; }
-  .rail[data-compact=true] .module-icons { display: block; margin: 0; border: none; padding: 0; }
   .rail[data-compact=false] .brand { font-size: 18px; gap: 6px; padding-left: 2px; }
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Boxes, House, ChartColumn, Crosshair, ChartSpline, Link2, Hash, GitFork, Network, Share2, Workflow, PanelLeftClose, PanelLeftOpen, Sun, Moon, Menu, X } from "lucide-react";
 
@@ -24,7 +24,6 @@ const groups = [
 ];
 
 export default function Navbar() {
-  const router = useRouter();
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -88,20 +87,7 @@ export default function Navbar() {
       <nav id="modules" aria-label="Course" className={open ? "expanded" : ""}>
         {item(["/", "Home", House])}
         {groups.map(([label, links]) => (
-          <div key={label}>
-            <label className="module-picker">
-              <span>{label}</span>
-              <select value={links.some(([href]) => href === path) ? path : ""}
-                onChange={event => {
-                  setOpen(false);
-                  router.push(event.target.value);
-                }}>
-                <option disabled value="">Choose module</option>
-                {links.map(([href, name]) => <option key={href} value={href}>{name}</option>)}
-              </select>
-            </label>
-            <div className="module-icons">{links.map(item)}</div>
-          </div>
+          <div key={label}><h2>{label}</h2>{links.map(item)}</div>
         ))}
       </nav>
     </aside>
