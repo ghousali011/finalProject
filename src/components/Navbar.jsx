@@ -3,13 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Boxes, House, ChartColumn, Crosshair, ChartSpline, Link2, Hash, GitFork, Network, Share2, Workflow, PanelLeftClose, PanelLeftOpen, Sun, Moon, Menu, X } from "lucide-react";
+import { Boxes, House, ChartColumn, Link2, Hash, GitFork, Network, Share2, Workflow, PanelLeftClose, PanelLeftOpen, Sun, Moon, Menu, X } from "lucide-react";
 
 const groups = [
   ["Algorithms", [
     ["/sorting", "Sorting & Search", ChartColumn],
-    ["/selection", "Order Statistics", Crosshair],
-    ["/complexity", "Big-O & Recursion", ChartSpline],
   ]],
   ["Data structures", [
     ["/linear", "Lists, Stack & Queue", Link2],

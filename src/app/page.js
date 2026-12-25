@@ -7,8 +7,6 @@ import {
   BarChart3,
   Link2,
   GitFork,
-  TrendingUp,
-  Crosshair,
   Hash,
   GitBranch,
   Share2,
@@ -46,27 +44,9 @@ const MODULES = [
       "Interactive 3D tree canvas with Insert, Search, Delete (0, 1, 2 children), Min/Max, Successor/Predecessor, and In/Pre/Post-Order traversals.",
   },
   {
-    href: "/complexity",
-    title: "Asymptotic & Recursion Tree",
-    tag: "Course Module 4",
-    core: false,
-    icon: TrendingUp,
-    description:
-      "Interactive Big-O growth comparator (O(1) to O(n²)) and animated MergeSort recursion tree with live call-stack frames.",
-  },
-  {
-    href: "/selection",
-    title: "Order Statistics (k-Select)",
-    tag: "Course Module 5",
-    core: false,
-    icon: Crosshair,
-    description:
-      "3D step-by-step QuickSelect partitioning and deterministic Median-of-Medians (groups of 5) pivot selection.",
-  },
-  {
     href: "/hashing",
     title: "Hashing & Hash Tables",
-    tag: "Course Module 6",
+    tag: "Course Module 4",
     core: false,
     icon: Hash,
     description:
@@ -75,7 +55,7 @@ const MODULES = [
   {
     href: "/rb-tree",
     title: "Red-Black Trees",
-    tag: "Course Module 7",
+    tag: "Course Module 5",
     core: false,
     icon: GitBranch,
     description:
@@ -84,7 +64,7 @@ const MODULES = [
   {
     href: "/graphs",
     title: "Graphs, BFS, DFS & Topo Sort",
-    tag: "Course Module 8",
+    tag: "Course Module 6",
     core: false,
     icon: Share2,
     description:
@@ -93,7 +73,7 @@ const MODULES = [
   {
     href: "/mst",
     title: "Minimum Spanning Trees",
-    tag: "Course Module 9",
+    tag: "Course Module 7",
     core: false,
     icon: Network,
     description:
@@ -175,7 +155,7 @@ export default function HomePage() {
             Course modules
           </h2>
           <span className="text-xs text-slate-400">
-            9 interactive lessons
+            {MODULES.length} interactive lessons
           </span>
         </div>
 

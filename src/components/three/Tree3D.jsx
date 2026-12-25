@@ -6,7 +6,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { makeTextSprite, clearGroup } from "./threeHelpers";
 
 /**
- * Interactive 3D Binary Tree Canvas for BST, Red-Black Trees, and Recursion Trees.
+ * Interactive 3D Binary Tree Canvas for BST and Red-Black Trees.
  * Expects node objects: { id, label, x, y, colorType?: 'default'|'active'|'found'|'red'|'black'|'successor' }
  * and edge objects: { fromId, toId, active?: boolean }.
  */

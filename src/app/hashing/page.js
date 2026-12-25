@@ -191,7 +191,7 @@ export default function HashingPage() {
     <ModuleLayout
       title="Hashing & Hash Tables"
       subtitle="Modular & Universal hashing with Chaining and Open Addressing probing."
-      badge="Extended Module 6"
+      badge="Extended Module 4"
       controls={controls}
       stage={stage}
       player={player}

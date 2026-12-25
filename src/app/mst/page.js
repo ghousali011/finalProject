@@ -138,7 +138,7 @@ export default function MstPage() {
     <ModuleLayout
       title="Minimum Spanning Trees (MST) 3D"
       subtitle="Prim's Cut & Light-Edge growth and Kruskal's greedy edges with Union-Find cycle detection."
-      badge="Extended Module 9"
+      badge="Extended Module 7"
       controls={controls}
       stage={stage}
       player={player}

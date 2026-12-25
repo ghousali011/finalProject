@@ -111,7 +111,7 @@ export default function RedBlackTreePage() {
     <ModuleLayout
       title="Red-Black Trees 3D"
       subtitle="Self-balancing BST with Left/Right rotations and Case 1/2/3 recoloring fixup."
-      badge="Extended Module 7"
+      badge="Extended Module 5"
       controls={controls}
       stage={stage}
       player={player}

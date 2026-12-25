@@ -223,7 +223,6 @@ button:not(:disabled):hover { filter: brightness(1.13); border-color: var(--acce
   .stage .array-row { padding: 6px; }
   .array-row .h-12 { height: 32px; min-width: 36px; }
   .array-row .min-h-\[16px\]:empty { display: none; }
-  .stage svg:has(polyline) { max-height: 16dvh; }
   .stage .grid > .p-3, .stage > div > .p-3 { padding: 6px; }
   .stage :is(td,th) { padding-block: 0; }
   .rail nav a { padding-block: 8px; }
@@ -238,7 +237,6 @@ button:not(:disabled):hover { filter: brightness(1.13); border-color: var(--acce
   .settings > div > *:not(:last-child) { margin-bottom: 4px; }
   .settings :is(input,select,button), .dock button { padding-block: 4px; }
   .visual-column, .stage > div { gap: 5px; }
-  .stage svg:has(polyline) { max-height: 12dvh; }
   .stage .grid { gap: 4px; }
   .hash-slots > div { padding: 2px; }
   .hash-slots .h-9 { height: 26px; }
