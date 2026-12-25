@@ -253,3 +253,6 @@ button:not(:disabled):hover { filter: brightness(1.13); border-color: var(--acce
   .stage .array-row:not(:last-child) { margin-bottom: 3px; }
   .stage .flex.flex-wrap.gap-4 { gap: 4px 8px; }
 }
+
+.stage > div > .node-diagram { flex: 1 0 150px; }
+.node-diagram svg { max-height: 460px; }

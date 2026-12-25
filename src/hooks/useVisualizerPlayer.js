@@ -8,7 +8,7 @@ import { playStepTone } from "@/utils/soundSynth";
  * Steps through an array of snapshot objects produced by any algorithm.
  */
 export function useVisualizerPlayer(steps = [], options = {}) {
-  const { initialSpeed = 1 } = options;
+  const { initialSpeed = 1, autoPlay = false } = options;
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -22,8 +22,8 @@ export function useVisualizerPlayer(steps = [], options = {}) {
   // Reset index when a new step sequence is loaded
   useEffect(() => {
     setCurrentIndex(0);
-    setIsPlaying(false);
-  }, [steps]);
+    setIsPlaying(autoPlay && steps.length > 1);
+  }, [steps, autoPlay]);
 
   // Optional audio feedback whenever step advances
   useEffect(() => {

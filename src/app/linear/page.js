@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import ModuleLayout from "@/components/hud/ModuleLayout";
+import NodeDiagram from "./NodeDiagram";
 import LinkedNodes3D from "@/components/three/LinkedNodes3D";
 import { useVisualizerPlayer } from "@/hooks/useVisualizerPlayer";
 import {
   LINEAR_INFO,
   makeNode,
+  initialStep,
   generateInsertSteps,
   generateDeleteSteps,
   generateListSearchSteps,
@@ -22,49 +24,26 @@ export default function LinearStructuresPage() {
   const [nodes, setNodes] = useState(() => createInitialNodes());
   const [inputValue, setInputValue] = useState("75");
   const [inputIndex, setInputIndex] = useState("1");
-  const [steps, setSteps] = useState(() => [
-    {
-      nodes: createInitialNodes(),
-      pointers: {},
-      line: 0,
-      message: "Ready — choose an operation (Insert, Delete, Search) to animate pointer updates.",
-      stats: { Length: 4, Operations: 0 },
-    },
-  ]);
-
-  const player = useVisualizerPlayer(steps);
+  const [three, setThree] = useState(false);
+  const [steps, setSteps] = useState(() => [initialStep(nodes, mode)]);
+  const player = useVisualizerPlayer(steps, { initialSpeed: 0.5, autoPlay: true });
   const info = LINEAR_INFO[mode];
-  const step = player.currentStep || { nodes };
+  const step = player.currentStep;
 
   function switchMode(newMode) {
     setMode(newMode);
     const fresh = createInitialNodes();
     setNodes(fresh);
-    const ptrs =
-      newMode === "stack"
-        ? { top: fresh[fresh.length - 1].id }
-        : newMode === "queue"
-        ? { front: fresh[0].id, rear: fresh[fresh.length - 1].id }
-        : { head: fresh[0].id, tail: fresh[fresh.length - 1].id };
-    setSteps([
-      {
-        nodes: fresh,
-        pointers: ptrs,
-        line: 0,
-        message: `Switched to ${LINEAR_INFO[newMode].name}.`,
-        stats: { Length: fresh.length, Operations: 0 },
-      },
-    ]);
+    setSteps([initialStep(fresh, newMode)]);
   }
 
   function handleInsert() {
     const val = Number(inputValue);
-    if (Number.isNaN(val)) return;
+    if (!inputValue.trim() || !Number.isFinite(val)) return;
     const idx = Number(inputIndex) || 0;
     const res = generateInsertSteps(nodes, mode, val, idx);
     setNodes(res.finalNodes);
     setSteps(res.steps);
-    setInputValue(String(Math.floor(Math.random() * 90) + 10));
   }
 
   function handleDelete() {
@@ -76,7 +55,7 @@ export default function LinearStructuresPage() {
 
   function handleSearch() {
     const val = Number(inputValue);
-    if (Number.isNaN(val)) return;
+    if (!inputValue.trim() || !Number.isFinite(val)) return;
     setSteps(generateListSearchSteps(nodes, mode, val));
   }
 
@@ -100,6 +79,10 @@ export default function LinearStructuresPage() {
           ))}
         </div>
 
+        <div className="switcher w-32">
+          <button aria-pressed={!three} onClick={() => setThree(false)}>2D</button>
+          <button aria-pressed={three} onClick={() => setThree(true)}>3D</button>
+        </div>
         <button
           type="button"
           onClick={() => switchMode(mode)}
@@ -115,7 +98,7 @@ export default function LinearStructuresPage() {
           <label className="text-xs text-slate-400">Value:</label>
           <input
             type="number"
-            value={inputValue}
+            aria-label="Value" value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             className="w-20 rounded-xl border border-slate-700 bg-slate-950/80 px-2.5 py-1.5 font-mono text-xs text-white focus:border-cyan-400 focus:outline-none"
           />
@@ -128,7 +111,7 @@ export default function LinearStructuresPage() {
               type="number"
               min={0}
               max={nodes.length}
-              value={inputIndex}
+              aria-label="Index" value={inputIndex}
               onChange={(e) => setInputIndex(e.target.value)}
               className="w-16 rounded-xl border border-slate-700 bg-slate-950/80 px-2.5 py-1.5 font-mono text-xs text-white focus:border-cyan-400 focus:outline-none"
             />
@@ -167,19 +150,19 @@ export default function LinearStructuresPage() {
 
   const stage = (
     <div className="space-y-3">
-      <LinkedNodes3D
-        nodes={step.nodes || nodes}
-        mode={mode}
-        activeIds={step.activeIds || []}
-        newId={step.newId || null}
-        deletingId={step.deletingId || null}
-        pointers={step.pointers || {}}
-      />
-
+      <div className="flex flex-wrap items-center gap-3 text-xs">
+        <code className="rounded-lg bg-[var(--tint)] px-3 py-1.5">{step.code}</code>
+        <span className="text-[var(--accent)]">→ next</span>
+        {mode === "doubly" && <span className="text-[var(--gold)]">← prev</span>}
+        {Object.entries(step.pointers).map(([key, id]) => (
+          <span key={key}>{key} = {step.blocks.find(n => n.id === id)?.value ?? "NULL"}</span>
+        ))}
+      </div>
+      {three ? <LinkedNodes3D {...step} nodes={step.blocks} mode={mode} /> : <NodeDiagram step={step} mode={mode} />}
       {/* Synchronized Array-Index View */}
       <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-3">
         <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-          Contiguous Memory / Sequence View
+          Sequence · {step.nodes.length} nodes
         </div>
         <div className="flex flex-wrap gap-2">
           {(step.nodes || nodes).map((n, idx) => (
@@ -198,14 +181,14 @@ export default function LinearStructuresPage() {
 
   return (
     <ModuleLayout
-      title="Linked Lists, Stack & Queue 3D"
-      subtitle="Core Module 2 — Watch 3D memory blocks, next/prev pointer arrows, and LIFO/FIFO transitions."
+      title="Linked Lists, Stack & Queue"
+      subtitle="Pause or step through each link change. Green marks a new node, red marks a removal."
       badge="Guaranteed Module 2"
       controls={controls}
       stage={stage}
       player={player}
       pseudocodeTitle={info.name}
-      pseudocodeLines={info.pseudocode}
+      pseudocodeLines={steps.length === 1 && step.code === "ready" ? info.pseudocode : steps.map(s => s.code)}
       complexity={info.complexity}
     />
   );

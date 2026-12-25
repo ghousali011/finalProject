@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { linearLayout } from "../linearLayout";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { makeTextSprite, clearGroup } from "./threeHelpers";
@@ -16,11 +17,12 @@ export default function LinkedNodes3D({
   newId = null,
   deletingId = null,
   pointers = {},
+  looseId = null,
   heightClass = "h-[360px]",
 }) {
   const mountRef = useRef(null);
-  const stateRef = useRef({ nodes, mode, activeIds, newId, deletingId, pointers });
-  stateRef.current = { nodes, mode, activeIds, newId, deletingId, pointers };
+  const stateRef = useRef({ nodes, mode, activeIds, newId, deletingId, pointers, looseId });
+  stateRef.current = { nodes, mode, activeIds, newId, deletingId, pointers, looseId };
 
   useEffect(() => {
     const container = mountRef.current;
@@ -52,7 +54,7 @@ export default function LinkedNodes3D({
     scene.add(accentLight);
 
     const grid = new THREE.GridHelper(22, 22, 0x10b981, 0x1e293b);
-    grid.position.y = -0.3;
+    grid.position.y = -3.6;
     grid.material.opacity = 0.3;
     grid.material.transparent = true;
     scene.add(grid);
@@ -110,13 +112,22 @@ export default function LinkedNodes3D({
       }
 
       const isStack = m === "stack";
-      const n = list.length;
-      const spacing = isStack ? 1.45 : Math.min(2.6, 13.5 / Math.max(1, n));
-      const positions = list.map((_, i) =>
-        isStack
-          ? new THREE.Vector3(0, 0.8 + i * spacing, 0)
-          : new THREE.Vector3(-((n - 1) * spacing) / 2 + i * spacing, 1.4, 0)
-      );
+      const { points, links, width, height } = linearLayout(list, m, stateRef.current.looseId);
+      const positions = points.map(({ x, y }) => new THREE.Vector3(
+        (x - width / 2) / 56, 1.2 + (height / 2 - y) / 50, 0
+      ));
+      const scale = Math.min(1, 460 / height, 530 * camera.aspect / width);
+      group.scale.setScalar(scale);
+      group.position.y = 1.2 * (1 - scale);
+      for (const { from, to, field } of links) {
+        const a = positions[from], b = positions[to];
+        const direction = b.clone().sub(a).normalize();
+        const offset = Math.abs(direction.x) > 0.1 ? 0.77 : 0.5;
+        const prev = field === "prev";
+        addArrow(a.clone().addScaledVector(direction, offset),
+          b.clone().addScaledVector(direction, -offset),
+          prev ? 0xfbbf24 : 0x9284ff, m === "doubly" ? (prev ? -0.16 : 0.16) : 0);
+      }
 
       list.forEach((node, i) => {
         const pos = positions[i];
@@ -151,7 +162,7 @@ export default function LinkedNodes3D({
           scale: 0.82,
           borderColor: isDel ? "#f43f5e" : isNew ? "#10b981" : "#38bdf8",
         });
-        valSprite.position.set(pos.x, pos.y + 0.85, pos.z);
+        valSprite.position.set(pos.x, pos.y + 0.08, pos.z + 0.57);
         group.add(valSprite);
 
         // Pointer badges (HEAD, TAIL, TOP, FRONT, REAR)
@@ -166,28 +177,16 @@ export default function LinkedNodes3D({
             borderColor: "#34d399",
             scale: 0.78,
           });
-          badge.position.set(pos.x, pos.y - 0.85, pos.z + 0.3);
+          badge.position.set(pos.x + (isStack ? -1.8 : 0), pos.y - (isStack ? 0 : 0.85), pos.z + 0.3);
           group.add(badge);
         }
 
-        // Next / Prev arrows between consecutive nodes
-        if (!isStack && i < n - 1) {
-          const nextPos = positions[i + 1];
-          const from = new THREE.Vector3(pos.x + 0.78, pos.y, pos.z);
-          const to = new THREE.Vector3(nextPos.x - 0.78, nextPos.y, nextPos.z);
-          if (m === "doubly") {
-            addArrow(from, to, 0x22d3ee, 0.16);
-            addArrow(to, from, 0xa855f7, -0.16);
-          } else {
-            addArrow(from, to, 0x22d3ee, 0);
-          }
-        }
       });
     }
 
     function animate() {
       const s = stateRef.current;
-      const sig = JSON.stringify([s.nodes, s.mode, s.activeIds, s.newId, s.deletingId, s.pointers]);
+      const sig = JSON.stringify([s.nodes, s.mode, s.activeIds, s.newId, s.deletingId, s.pointers, s.looseId, camera.aspect]);
       if (sig !== lastSig) {
         lastSig = sig;
         rebuild();
