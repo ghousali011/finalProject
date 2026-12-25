@@ -207,11 +207,12 @@ export default function Graph3D({
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     }
-    window.addEventListener("resize", handleResize);
+    const observer = new ResizeObserver(handleResize);
+    observer.observe(container);
 
     return () => {
       cancelAnimationFrame(frameId);
-      window.removeEventListener("resize", handleResize);
+      observer.disconnect();
       controls.dispose();
       clearGroup(group);
       renderer.dispose();

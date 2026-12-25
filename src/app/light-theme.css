@@ -75,3 +75,8 @@ html[data-theme="light"] .stage-3d-canvas {
 html[data-theme="light"] .stage-3d-canvas .text-slate-400 {
   color: #cbd5e1 !important;
 }
+
+html[data-theme="light"] :is(.text-teal-100, .text-teal-200, .text-teal-300) {
+  color: #08665f;
+}
+html[data-theme="light"] .dock [data-play] { color: white !important; }

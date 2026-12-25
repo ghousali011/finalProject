@@ -23,7 +23,7 @@ export default function ModuleLayout({
   const [inspect, setInspect] = useState(false);
   const hasCode = pseudocodeLines.length > 0;
   return (
-    <div className="relative z-10 mx-auto max-w-[1440px] space-y-4 px-4 py-5">
+    <div className="lesson relative z-10 mx-auto max-w-[1440px] space-y-4 px-4 py-5">
       <div className="crumb"><Link href="/">Learn DSA</Link><ChevronRight size={15}/><span>{title}</span></div>
       <motion.div
         initial={{ opacity: 0, y: -10 }}
@@ -50,7 +50,7 @@ export default function ModuleLayout({
 
       {/* Main 3D / Visual Stage + Right Telemetry/Pseudocode Deck */}
       <div className="workspace">
-        <div className="space-y-4 min-w-0">
+        <div className="visual-column space-y-4 min-w-0">
           <div className="stage cyber-panel-bright relative overflow-auto rounded-2xl p-3">
             {stage}
           </div>

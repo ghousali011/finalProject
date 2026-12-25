@@ -128,7 +128,7 @@ export default function HashingPage() {
 
   const stage = (
     <div className="space-y-3 p-2">
-      <div className="grid grid-cols-1 gap-2.5">
+      <div className="hash-slots grid grid-cols-1 gap-2.5">
         {Array.from({ length: TABLE_SIZE }, (_, idx) => {
           const isPlaced = step.placedIndex === idx;
           const isCollision = step.collisionIndex === idx;

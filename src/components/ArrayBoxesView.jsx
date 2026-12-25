@@ -34,7 +34,7 @@ export function ArrayBoxesRow({
   pointers = {},
 }) {
   return (
-    <div className="rounded-xl border border-cyan-500/20 bg-slate-950/65 p-3">
+    <div className="array-row rounded-xl border border-cyan-500/20 bg-slate-950/65 p-3">
       {title && (
         <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-cyan-300">
           {title}
