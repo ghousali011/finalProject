@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import GraphEditor from "./GraphEditor";
 import ModuleLayout from "@/components/hud/ModuleLayout";
 import Graph3D from "@/components/three/Graph3D";
 import { useVisualizerPlayer } from "@/hooks/useVisualizerPlayer";
@@ -15,15 +16,22 @@ export default function MstPage() {
   const [algo, setAlgo] = useState("prim"); // prim | kruskal
   const [startNode, setStartNode] = useState("A");
 
+  const [graph, setGraph] = useState(MST_GRAPH_DEFAULT);
+
+  function applyGraph(next) {
+    setGraph(next);
+    if (!next.nodes.some(node => node.id === startNode)) setStartNode(next.nodes[0].id);
+  }
+
   const steps = useMemo(() => {
-    if (algo === "prim") return generatePrimSteps(MST_GRAPH_DEFAULT, startNode);
-    return generateKruskalSteps(MST_GRAPH_DEFAULT);
-  }, [algo, startNode]);
+    if (algo === "prim") return generatePrimSteps(graph, startNode);
+    return generateKruskalSteps(graph);
+  }, [graph, algo, startNode]);
 
   const player = useVisualizerPlayer(steps);
   const step = player.currentStep || {
-    nodes: MST_GRAPH_DEFAULT.nodes.map((n) => ({ ...n, state: "unvisited" })),
-    edges: MST_GRAPH_DEFAULT.edges.map((e) => ({ ...e, directed: false, state: "default" })),
+    nodes: graph.nodes.map((n) => ({ ...n, state: "unvisited" })),
+    edges: graph.edges.map((e) => ({ ...e, directed: false, state: "default" })),
   };
 
   const controls = (
@@ -53,15 +61,17 @@ export default function MstPage() {
         </button>
       </div>
 
+      <GraphEditor graph={graph} onApply={applyGraph} />
       {algo === "prim" && (
         <div className="flex items-center gap-2">
           <label className="text-xs text-slate-400">Root Vertex:</label>
           <select
+            aria-label="Root vertex"
             value={startNode}
             onChange={(e) => setStartNode(e.target.value)}
             className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-white"
           >
-            {MST_GRAPH_DEFAULT.nodes.map((n) => (
+            {graph.nodes.map((n) => (
               <option key={n.id} value={n.id}>{n.id}</option>
             ))}
           </select>
@@ -79,7 +89,7 @@ export default function MstPage() {
           <div className="mb-2 text-xs font-semibold text-teal-300">
             Prim&apos;s Priority Queue Keys &amp; Parents
           </div>
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+          <div className="grid max-h-36 grid-cols-3 gap-2 overflow-auto sm:grid-cols-6">
             {step.keyTable.map((row) => (
               <div
                 key={row.id}
@@ -103,7 +113,7 @@ export default function MstPage() {
           <div className="mb-2 text-xs font-semibold text-emerald-300">
             Sorted Edges &amp; Disjoint-Set (Union-Find) Status
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex max-h-32 flex-wrap gap-2 overflow-auto">
             {step.sortedEdges.map((e, idx) => (
               <div
                 key={idx}
