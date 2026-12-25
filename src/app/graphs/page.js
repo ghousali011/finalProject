@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import ModuleLayout from "@/components/hud/ModuleLayout";
+import GraphEditor from "@/components/GraphEditor";
 import Graph3D from "@/components/three/Graph3D";
 import { useVisualizerPlayer } from "@/hooks/useVisualizerPlayer";
 import {
@@ -15,17 +16,19 @@ export default function GraphsPage() {
   const [presetKey, setPresetKey] = useState("general");
   const [algo, setAlgo] = useState("bfs"); // bfs | dfs | topo | bipartite
   const [startNode, setStartNode] = useState("A");
-  const [customEdgeFrom, setCustomEdgeFrom] = useState("A");
-  const [customEdgeTo, setCustomEdgeTo] = useState("C");
-  const [extraEdges, setExtraEdges] = useState([]);
+  const [endNode, setEndNode] = useState("");
+  const [graph, setGraph] = useState(GRAPH_PRESETS.general);
+  const topo = algo === "topo";
+  const activeGraph = useMemo(() => ({
+    ...graph,
+    directed: topo || (algo !== "bipartite" && graph.directed),
+  }), [graph, algo, topo]);
 
-  const activeGraph = useMemo(() => {
-    const base = GRAPH_PRESETS[presetKey];
-    return {
-      ...base,
-      edges: [...base.edges, ...extraEdges],
-    };
-  }, [presetKey, extraEdges]);
+  const { nodes, edges } = activeGraph;
+  const starts = topo ? nodes.filter(n => !edges.some(e => e.to === n.id)) : nodes;
+  const start = starts.some(n => n.id === startNode) ? startNode : starts[0]?.id || "";
+  const ends = topo ? nodes.filter(n => n.id !== start && !edges.some(e => e.from === n.id)) : nodes;
+  const end = algo !== "bipartite" && ends.some(n => n.id === endNode) ? endNode : "";
 
   const adjList = useMemo(
     () => buildAdjacency(activeGraph.nodes, activeGraph.edges, activeGraph.directed),
@@ -33,8 +36,8 @@ export default function GraphsPage() {
   );
 
   const steps = useMemo(
-    () => generateGraphSteps(algo, activeGraph, startNode),
-    [algo, activeGraph, startNode]
+    () => generateGraphSteps(algo, activeGraph, start, end),
+    [algo, activeGraph, start, end]
   );
 
   const player = useVisualizerPlayer(steps);
@@ -43,107 +46,56 @@ export default function GraphsPage() {
     edges: activeGraph.edges.map((e) => ({ ...e, directed: activeGraph.directed, state: "default" })),
   };
 
-  function handlePresetChange(key) {
+  function applyGraph(next, key = "custom") {
     setPresetKey(key);
-    setExtraEdges([]);
-    if (key === "dag") setAlgo("topo");
-    else if (key === "oddCycle") setAlgo("bipartite");
+    setGraph(next);
+    setStartNode(next.nodes[0].id);
+    setEndNode("");
   }
 
-  function handleAddEdge(e) {
-    e.preventDefault();
-    if (customEdgeFrom === customEdgeTo) return;
-    setExtraEdges((prev) => [...prev, { from: customEdgeFrom, to: customEdgeTo }]);
+  function changePreset(key) {
+    applyGraph(GRAPH_PRESETS[key], key);
+    setAlgo(key === "dag" ? "topo" : key === "oddCycle" ? "bipartite" : "bfs");
   }
 
   const controls = (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-1.5">
-          {[
-            { k: "bfs", label: "BFS (Shortest Path)" },
-            { k: "dfs", label: "DFS (Discovery/Finish)" },
-            { k: "topo", label: "Topological Sort (DFS)" },
-            { k: "bipartite", label: "Bipartite Check (BFS)" },
-          ].map((item) => (
-            <button
-              key={item.k}
-              type="button"
-              onClick={() => setAlgo(item.k)}
-              className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                algo === item.k
-                  ? "border-fuchsia-400/60 bg-fuchsia-500/20 text-fuchsia-100"
-                  : "border-slate-700 bg-slate-900/60 text-slate-300 hover:text-white"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {Object.entries(GRAPH_PRESETS).map(([k, p]) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => handlePresetChange(k)}
-              className={`rounded-lg border px-2.5 py-1 text-xs transition ${
-                presetKey === k
-                  ? "border-cyan-400/60 bg-cyan-500/20 text-cyan-100"
-                  : "border-slate-700 bg-slate-900/60 text-slate-300"
-              }`}
-            >
-              {p.name}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-2">
-          <label className="text-xs text-slate-400">Start Vertex:</label>
-          <select
-            value={startNode}
-            onChange={(e) => setStartNode(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-white"
-          >
-            {activeGraph.nodes.map((n) => (
-              <option key={n.id} value={n.id}>
-                {n.id}
-              </option>
-            ))}
+    <div className="picker-row">
+      <label>Algorithm
+        <select value={algo} onChange={event => {
+          setAlgo(event.target.value);
+          setEndNode("");
+        }}>
+          <option value="bfs">BFS (Shortest Path)</option>
+          <option value="dfs">DFS (Discovery/Finish)</option>
+          <option value="topo">Topological Sort (DFS)</option>
+          <option value="bipartite">Bipartite Check (BFS)</option>
+        </select>
+      </label>
+      <label>Graph
+        <select value={presetKey} onChange={e => changePreset(e.target.value)}>
+          <option value="custom" disabled>Custom graph</option>
+          {Object.entries(GRAPH_PRESETS).map(([key, preset]) =>
+            <option key={key} value={key}>{preset.name}</option>
+          )}
+        </select>
+      </label>
+      <label>Start vertex
+        <select value={start} disabled={!starts.length} onChange={e => setStartNode(e.target.value)}>
+          {!starts.length && <option value="">No source</option>}
+          {starts.map(n => <option key={n.id}>{n.id}</option>)}
+        </select>
+      </label>
+      {algo !== "bipartite" && (
+        <label>End vertex
+          <select value={end} onChange={e => setEndNode(e.target.value)}>
+            <option value="">{topo ? "Automatic" : "Full traversal"}</option>
+            {ends.map(n => <option key={n.id}>{n.id}</option>)}
           </select>
-        </div>
-
-        <form onSubmit={handleAddEdge} className="flex items-center gap-1.5">
-          <span className="text-xs text-slate-400">Add Edge:</span>
-          <select
-            value={customEdgeFrom}
-            onChange={(e) => setCustomEdgeFrom(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white"
-          >
-            {activeGraph.nodes.map((n) => (
-              <option key={n.id} value={n.id}>{n.id}</option>
-            ))}
-          </select>
-          <span className="text-xs text-slate-400">-&gt;</span>
-          <select
-            value={customEdgeTo}
-            onChange={(e) => setCustomEdgeTo(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white"
-          >
-            {activeGraph.nodes.map((n) => (
-              <option key={n.id} value={n.id}>{n.id}</option>
-            ))}
-          </select>
-          <button
-            type="submit"
-            className="rounded-lg border border-cyan-400/50 bg-cyan-500/20 px-2.5 py-1 text-xs font-semibold text-cyan-100"
-          >
-            + Edge
-          </button>
-        </form>
-      </div>
+        </label>
+      )}
+      <GraphEditor key={algo} graph={topo ? activeGraph : graph} requireDirected={topo}
+        example={topo ? GRAPH_PRESETS.dag : GRAPH_PRESETS.general}
+        onApply={next => applyGraph(next, next.name ? (topo ? "dag" : "general") : "custom")} />
     </div>
   );
 
@@ -151,7 +103,10 @@ export default function GraphsPage() {
     <div className="space-y-3">
       <Graph3D nodes={step.nodes || []} edges={step.edges || []} />
 
-      {step.topoOrder && algo === "topo" && (
+      {topo && steps.at(-1)?.cycle && (
+        <p role="alert" className="text-sm text-rose-300">{steps.at(-1).message}</p>
+      )}
+      {step.topoOrder && topo && !steps.at(-1)?.cycle && (
         <div className="rounded-xl border border-fuchsia-400/30 bg-slate-950/80 p-3">
           <div className="text-[11px] font-semibold uppercase text-fuchsia-300">
             Topological Order (Reverse Finish Time)
@@ -163,7 +118,7 @@ export default function GraphsPage() {
       )}
 
       {/* Synced Adjacency List & Adjacency Matrix */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="grid max-h-44 grid-cols-1 gap-3 overflow-auto md:grid-cols-2">
         <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
           <div className="mb-1.5 text-xs font-semibold text-cyan-300">
             Adjacency List Representation
@@ -220,8 +175,10 @@ export default function GraphsPage() {
   return (
     <ModuleLayout
       title="Graphs, BFS, DFS & Topological Sort 3D"
-      subtitle="Adjacency Matrix/List synced with 3D traversals, shortest unweighted paths, and bipartite 2-coloring."
-      badge="Extended Module 8"
+      subtitle={topo ? "Edges run from first to second. Choose a source to appear first and a sink to appear last."
+        : algo === "bipartite" ? "Check every component using undirected edges."
+        : "Select an end vertex to trace a path, or leave Full traversal selected."}
+      badge={activeGraph.directed ? "Directed" : "Undirected"}
       controls={controls}
       stage={stage}
       player={player}

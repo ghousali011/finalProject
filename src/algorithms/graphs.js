@@ -69,13 +69,13 @@ export const GRAPH_PSEUDOCODE = {
   bfs: [
     "queue = [start]; dist[start] = 0; visited.add(start)",
     "while queue is not empty:",
-    "  u = queue.dequeue()",
+    "  u = queue.dequeue(); if u == target: return path",
     "  for each neighbor v of u:",
     "    if v not visited: visited.add(v); dist[v] = dist[u] + 1; queue.enqueue(v)",
   ],
   dfs: [
     "function DFS(u):",
-    "  time++; d[u] = time; state[u] = ACTIVE",
+    "  time++; d[u] = time; if u == target: return path",
     "  for each neighbor v of u:",
     "    if v unvisited: mark tree-edge; DFS(v)",
     "  time++; f[u] = time; state[u] = VISITED",
@@ -104,9 +104,10 @@ export function buildAdjacency(nodes, edges, directed) {
   return adj;
 }
 
-export function generateGraphSteps(algo, graph, startId = "A") {
+export function generateGraphSteps(algo, graph, startId = graph.nodes[0].id, endId = "") {
   const { nodes, edges, directed } = graph;
-  const adj = buildAdjacency(nodes, edges, directed);
+  const adj = buildAdjacency(nodes, edges, directed && algo !== "bipartite");
+  const parent = new Map();
   const steps = [];
 
   function snapshot(nodeStates, subLabels, edgeStates, extra = {}) {
@@ -132,6 +133,25 @@ export function generateGraphSteps(algo, graph, startId = "A") {
     };
   }
 
+  function result(states, labels, edgeStates, found) {
+    const path = [];
+    if (found) {
+      for (let id = endId; id; id = parent.get(id)) {
+        path.unshift(id);
+        states[id] = "visited";
+        if (parent.has(id)) edgeStates[`${parent.get(id)}->${id}`] = "active";
+      }
+    }
+    const description = algo === "bfs" ? "Shortest path" : "DFS path";
+    return snapshot(states, labels, edgeStates, {
+      line: algo === "bfs" ? 2 : 1,
+      message: found
+        ? `${description}: ${path.join(" → ")} (${path.length - 1} ${path.length === 2 ? "edge" : "edges"})`
+        : `No path from ${startId} to ${endId}.`,
+      stats: { ...steps.at(-1).stats, Distance: found ? path.length - 1 : "Unreachable" },
+    });
+  }
+
   if (algo === "bfs") {
     const nodeStates = { [startId]: "frontier" };
     const dist = { [startId]: "d=0" };
@@ -151,6 +171,10 @@ export function generateGraphSteps(algo, graph, startId = "A") {
     while (queue.length > 0) {
       const u = queue.shift();
       nodeStates[u] = "visited";
+      if (u === endId) {
+        steps.push(result(nodeStates, dist, edgeStates, true));
+        return steps;
+      }
       steps.push(
         snapshot(nodeStates, dist, edgeStates, {
           frontier: [...queue],
@@ -163,6 +187,7 @@ export function generateGraphSteps(algo, graph, startId = "A") {
       for (const v of adj[u] || []) {
         if (!visited.has(v)) {
           visited.add(v);
+          parent.set(v, u);
           const dVal = Number(dist[u].replace("d=", "")) + 1;
           dist[v] = `d=${dVal}`;
           nodeStates[v] = "frontier";
@@ -178,6 +203,10 @@ export function generateGraphSteps(algo, graph, startId = "A") {
           );
         }
       }
+    }
+    if (endId) {
+      steps.push(result(nodeStates, dist, edgeStates, false));
+      return steps;
     }
     steps.push(
       snapshot(nodeStates, dist, edgeStates, {
@@ -210,6 +239,11 @@ export function generateGraphSteps(algo, graph, startId = "A") {
         })
       );
 
+      if (algo === "dfs" && u === endId) {
+        steps.push(result(nodeStates, times, edgeStates, true));
+        return true;
+      }
+
       for (const v of adj[u] || []) {
         if (!visited.has(v)) {
           edgeStates[`${u}->${v}`] = "tree";
@@ -221,9 +255,17 @@ export function generateGraphSteps(algo, graph, startId = "A") {
               stats: { Visited: visited.size, Time: timer },
             })
           );
-          dfs(v);
-        } else if (nodeStates[v] === "frontier") {
+          parent.set(v, u);
+          if (dfs(v)) return true;
+        } else if (nodeStates[v] === "frontier" && (directed || parent.get(u) !== v)) {
           edgeStates[`${u}->${v}`] = "back";
+          if (algo === "topo") {
+            steps.push(snapshot(nodeStates, times, edgeStates, {
+              line: 0, message: `Cycle detected at ${u} → ${v}. No topological order exists.`,
+              cycle: true,
+            }));
+            return true;
+          }
           steps.push(
             snapshot(nodeStates, times, edgeStates, {
               topoOrder: [...topoOrder],
@@ -249,9 +291,17 @@ export function generateGraphSteps(algo, graph, startId = "A") {
       );
     }
 
-    const order = [startId, ...nodes.map((n) => n.id).filter((id) => id !== startId)];
+    const ids = nodes.map(n => n.id);
+    // Reverse finish order puts a sink visited first last, and a source visited last first.
+    const order = algo === "topo"
+      ? [endId, ...ids.filter(id => id !== startId && id !== endId), startId].filter(Boolean)
+      : endId ? [startId] : [startId, ...ids];
     for (const id of order) {
-      if (!visited.has(id)) dfs(id);
+      if (!visited.has(id) && dfs(id)) return steps;
+    }
+    if (algo === "dfs" && endId) {
+      steps.push(result(nodeStates, times, edgeStates, false));
+      return steps;
     }
 
     steps.push(
@@ -281,36 +331,44 @@ export function generateGraphSteps(algo, graph, startId = "A") {
       })
     );
 
-    while (queue.length > 0 && isBipartite) {
-      const u = queue.shift();
-      for (const v of adj[u] || []) {
-        if (!colorMap[v]) {
-          const nextColor = colorMap[u] === "colorA" ? "colorB" : "colorA";
-          colorMap[v] = nextColor;
-          subLabels[v] = nextColor === "colorA" ? "Set A" : "Set B";
-          edgeStates[`${u}->${v}`] = "tree";
-          queue.push(v);
-          steps.push(
-            snapshot(colorMap, subLabels, edgeStates, {
-              frontier: [...queue],
-              line: 3,
-              message: `Color ${v} as ${subLabels[v]} (opposite of ${u})`,
-              stats: { Colored: Object.keys(colorMap).length, Bipartite: "Valid so far" },
-            })
-          );
-        } else if (colorMap[v] === colorMap[u]) {
-          isBipartite = false;
-          colorMap[v] = "conflict";
-          edgeStates[`${u}->${v}`] = "rejected";
-          steps.push(
-            snapshot(colorMap, subLabels, edgeStates, {
-              frontier: [],
-              line: 4,
-              message: `CONFLICT on edge ${u}—${v}: both have ${subLabels[u]}! Graph is NOT Bipartite.`,
-              stats: { Colored: Object.keys(colorMap).length, Bipartite: "NO" },
-            })
-          );
-          break;
+    for (const id of [startId, ...nodes.map(n => n.id)]) {
+      if (!isBipartite) break;
+      if (!queue.length && !colorMap[id]) {
+        colorMap[id] = "colorA";
+        subLabels[id] = "Set A";
+        queue.push(id);
+      }
+      while (queue.length > 0 && isBipartite) {
+        const u = queue.shift();
+        for (const v of adj[u] || []) {
+          if (!colorMap[v]) {
+            const nextColor = colorMap[u] === "colorA" ? "colorB" : "colorA";
+            colorMap[v] = nextColor;
+            subLabels[v] = nextColor === "colorA" ? "Set A" : "Set B";
+            edgeStates[`${u}->${v}`] = "tree";
+            queue.push(v);
+            steps.push(
+              snapshot(colorMap, subLabels, edgeStates, {
+                frontier: [...queue],
+                line: 3,
+                message: `Color ${v} as ${subLabels[v]} (opposite of ${u})`,
+                stats: { Colored: Object.keys(colorMap).length, Bipartite: "Valid so far" },
+              })
+            );
+          } else if (colorMap[v] === colorMap[u]) {
+            isBipartite = false;
+            colorMap[v] = "conflict";
+            edgeStates[`${u}->${v}`] = "rejected";
+            steps.push(
+              snapshot(colorMap, subLabels, edgeStates, {
+                frontier: [],
+                line: 4,
+                message: `CONFLICT on edge ${u}—${v}: both have ${subLabels[u]}! Graph is NOT Bipartite.`,
+                stats: { Colored: Object.keys(colorMap).length, Bipartite: "NO" },
+              })
+            );
+            break;
+          }
         }
       }
     }

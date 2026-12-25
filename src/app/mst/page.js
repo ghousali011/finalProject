@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import GraphEditor from "./GraphEditor";
+import GraphEditor from "@/components/GraphEditor";
 import ModuleLayout from "@/components/hud/ModuleLayout";
 import Graph3D from "@/components/three/Graph3D";
 import { useVisualizerPlayer } from "@/hooks/useVisualizerPlayer";
@@ -61,7 +61,7 @@ export default function MstPage() {
         </button>
       </div>
 
-      <GraphEditor graph={graph} onApply={applyGraph} />
+      <GraphEditor weighted example={MST_GRAPH_DEFAULT} graph={graph} onApply={applyGraph} />
       {algo === "prim" && (
         <div className="flex items-center gap-2">
           <label className="text-xs text-slate-400">Root Vertex:</label>
