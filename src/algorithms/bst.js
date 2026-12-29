@@ -1,5 +1,3 @@
-// Simple, textbook-readable Binary Search Tree (BST) implementation & step generator.
-
 export const BST_PSEUDOCODE = {
   insert: [
     "function insert(node, key):",
@@ -52,9 +50,6 @@ export function insertPlainBst(root, key) {
   return root;
 }
 
-/**
- * Converts a binary tree object into 3D coordinates { nodes, edges } for Tree3D.
- */
 export function layoutTreeFor3D(root, highlights = {}) {
   const nodes = [];
   const edges = [];
@@ -247,7 +242,6 @@ export function bstDeleteSteps(root, key) {
       return node;
     }
 
-    // Found node
     if (!node.left && !node.right) {
       steps.push({
         ...layoutTreeFor3D(work, { successor: node.id }),
@@ -267,7 +261,6 @@ export function bstDeleteSteps(root, key) {
       return node.left || node.right;
     }
 
-    // 2 children -> find in-order successor
     let succ = node.right;
     while (succ.left) succ = succ.left;
     steps.push({

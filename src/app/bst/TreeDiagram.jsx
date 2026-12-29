@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 
-// In-order ranks give each key its own column, even in a skewed tree.
 export default function TreeDiagram({ step }) {
   const viewport = useRef(null);
   useEffect(() => {

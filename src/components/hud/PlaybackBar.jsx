@@ -8,6 +8,7 @@ import {
   RotateCcw,
   Volume2,
   VolumeX,
+  Speech,
 } from "lucide-react";
 
 const SPEED_OPTIONS = [0.25, 0.5, 1, 2, 4];
@@ -34,7 +35,6 @@ export default function PlaybackBar({ player }) {
   return (
     <div className="dock cyber-panel rounded-2xl p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        {/* Transport buttons */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -73,7 +73,6 @@ export default function PlaybackBar({ player }) {
           </button>
         </div>
 
-        {/* Scrubber */}
         <div className="flex min-w-[200px] flex-1 items-center gap-3">
           <input
             type="range"
@@ -89,7 +88,6 @@ export default function PlaybackBar({ player }) {
           </span>
         </div>
 
-        {/* Speed & Audio Synth */}
         <div className="flex items-center gap-2">
           <div className="flex items-center rounded-xl border border-slate-700/80 bg-slate-950/70 p-0.5">
             {SPEED_OPTIONS.map((opt) => (
@@ -110,6 +108,22 @@ export default function PlaybackBar({ player }) {
 
           <button
             type="button"
+            aria-label="Voice narration"
+            aria-pressed={player.voiceEnabled}
+            title={player.voiceEnabled ? "Mute voice narration" : "Read this step and enable narration"}
+            onClick={player.toggleVoice}
+            className={`flex items-center gap-1 rounded-xl border px-2 py-2 text-xs font-semibold ${
+              player.voiceEnabled
+                ? "border-cyan-400/60 bg-cyan-500/20 text-cyan-200"
+                : "border-slate-700 text-slate-400"
+            }`}
+          >
+            <Speech size={16} />
+            {player.voiceEnabled ? "Voice on" : "Voice off"}
+          </button>
+
+          <button
+            type="button"
             onClick={() => setSoundEnabled((prev) => !prev)}
             title={soundEnabled ? "Mute step synth" : "Enable step synth"}
             className={`rounded-xl border p-2 transition ${
@@ -127,11 +141,11 @@ export default function PlaybackBar({ player }) {
         </div>
       </div>
 
-      {/* Live Step Narration */}
       <div className="mt-2.5 flex items-center gap-2 rounded-xl border border-cyan-500/15 bg-slate-950/60 px-3 py-2 text-xs text-slate-200">
         <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
         <span className="font-mono text-[11px] text-cyan-300">STEP:</span>
         <span className="text-slate-200">
+          {player.voiceError && <span role="status">Voice unavailable. Use the voice button to retry. </span>}
           {currentStep?.message || "Choose an input or click an operation to begin."}
         </span>
       </div>

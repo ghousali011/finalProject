@@ -1,6 +1,3 @@
-// Simple, easy-to-read step generators for all 11 sorting algorithms studied in DSA & DSAL.
-// Every function returns steps that include BOTH the main array AND all auxiliary arrays created.
-
 export const SORT_INFO = {
   bubble: {
     name: "Bubble Sort",
@@ -45,7 +42,7 @@ export const SORT_INFO = {
       "  mid = floor((left + right) / 2)",
       "  mergeSort(arr, left, mid)",
       "  mergeSort(arr, mid + 1, right)",
-      "  merge(arr, left, mid, right)  // uses temp L[] & R[]",
+      "  merge(arr, left, mid, right)",
     ],
   },
   hybridMerge: {
@@ -669,7 +666,6 @@ export function generateSortSteps(algoKey, inputArray) {
       })
     );
   } else if (algoKey === "counting") {
-    // Keep exact values when <= 20; otherwise scale cleanly to 0..14 so all 3 arrays fit on screen
     const rawMax = Math.max(0, ...arr);
     const scaled = rawMax > 20;
     const clean = scaled

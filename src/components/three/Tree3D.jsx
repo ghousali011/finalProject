@@ -5,11 +5,6 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { makeTextSprite, clearGroup } from "./threeHelpers";
 
-/**
- * Interactive 3D Binary Tree Canvas for BST and Red-Black Trees.
- * Expects node objects: { id, label, x, y, colorType?: 'default'|'active'|'found'|'red'|'black'|'successor' }
- * and edge objects: { fromId, toId, active?: boolean }.
- */
 export default function Tree3D({
   nodes = [],
   edges = [],
@@ -99,7 +94,6 @@ export default function Tree3D({
         posMap.set(n.id, new THREE.Vector3(n.x, n.y, n.z || 0));
       });
 
-      // Draw edges as glowing 3D cylinders
       eList.forEach((e) => {
         const a = posMap.get(e.fromId);
         const b = posMap.get(e.toId);
@@ -125,7 +119,6 @@ export default function Tree3D({
         treeGroup.add(cyl);
       });
 
-      // Draw nodes as 3D spheres with glowing sprites
       nList.forEach((n) => {
         const pos = posMap.get(n.id);
         const pal = getPalette(n.colorType);

@@ -3,10 +3,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-/**
- * Full-screen subtle 3D starfield & glowing holographic grid floor behind the app.
- * Uses plain Three.js so it is easy to inspect and modify.
- */
 export default function AmbientBackdrop3D() {
   const containerRef = useRef(null);
 
@@ -31,14 +27,12 @@ export default function AmbientBackdrop3D() {
     renderer.setSize(window.innerWidth, window.innerHeight);
     container.appendChild(renderer.domElement);
 
-    // Holographic floor grid
     const grid = new THREE.GridHelper(60, 40, 0x0ea5e9, 0x0f2547);
     grid.position.y = -3.6;
     grid.material.opacity = 0.25;
     grid.material.transparent = true;
     scene.add(grid);
 
-    // Ambient floating particles
     const particleCount = 260;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);

@@ -45,10 +45,8 @@ export default function ModuleLayout({
         </div>
       </motion.div>
 
-      {/* Top Controls Bar */}
       {controls && <div className="settings cyber-panel rounded-2xl p-4">{controls}</div>}
 
-      {/* Main 3D / Visual Stage + Right Telemetry/Pseudocode Deck */}
       <div className="workspace">
         <div className="visual-column space-y-4 min-w-0">
           <div className="stage cyber-panel-bright relative overflow-auto rounded-2xl p-3">

@@ -1,5 +1,3 @@
-// Simple step generators for Linear Search and Binary Search.
-
 export const SEARCH_INFO = {
   linear: {
     name: "Linear Search",
@@ -7,8 +5,8 @@ export const SEARCH_INFO = {
     pseudocode: [
       "for i = 0 to n - 1:",
       "  if arr[i] == target:",
-      "    return i  // Found",
-      "return -1   // Not Found",
+      "    return i",
+      "return -1",
     ],
   },
   binary: {
@@ -71,7 +69,6 @@ export function generateSearchSteps(algoKey, inputArray, target) {
     return steps;
   }
 
-  // Binary Search (sort copy automatically so binary search invariant holds)
   const arr = [...inputArray].sort((a, b) => a - b);
   let low = 0;
   let high = arr.length - 1;

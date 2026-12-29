@@ -35,20 +35,19 @@ export default function Navbar() {
   useEffect(() => setOpen(false), [path]);
 
   useEffect(() => {
-    // Three.js stages listen for window resize when their available width changes.
     window.dispatchEvent(new Event("resize"));
   }, [compact]);
 
   function toggleSidebar() {
     setCompact(!compact);
-    try { localStorage.setItem("dsa-compact", String(!compact)); } catch { /* Session only */ }
+    try { localStorage.setItem("dsa-compact", String(!compact)); } catch {  }
   }
 
   function toggleTheme() {
     const theme = light ? "dark" : "light";
     document.documentElement.dataset.theme = theme;
     setLight(!light);
-    try { localStorage.setItem("dsa-theme", theme); } catch { /* Session only */ }
+    try { localStorage.setItem("dsa-theme", theme); } catch {  }
   }
 
   function item([href, label, Icon]) {

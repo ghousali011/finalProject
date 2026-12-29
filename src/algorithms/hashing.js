@@ -1,12 +1,9 @@
-// Simple step generators for Hash Tables (Chaining & Open Addressing)
-// Supports Modular h(k) = k mod n and Universal Hashing h_{a,b}(x) = ((ax + b) mod p) mod n.
-
 export const HASH_PSEUDOCODE = {
   chaining: [
-    "idx = hash(key)  // mod tableSize or universal h_{a,b}",
-    "bucket[idx].append(key)  // linked list at bucket idx",
-    "// Search: scan linked list in bucket[idx]",
-    "// Load factor alpha = items / tableSize",
+    "idx = hash(key)",
+    "bucket[idx].append(key)",
+    "Search: scan linked list in bucket[idx]",
+    "Load factor alpha = items / tableSize",
   ],
   linear: [
     "start = hash(key)",
@@ -76,7 +73,6 @@ export function hashInsertSteps(state, key, options) {
     };
   }
 
-  // Open Addressing (linear or quadratic)
   const slots = [...state.slots];
   let collisions = state.collisions;
 

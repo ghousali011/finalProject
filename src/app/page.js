@@ -84,7 +84,6 @@ const MODULES = [
 export default function HomePage() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-8 px-4 py-8">
-      {/* Hero Banner */}
       <section className="cyber-panel-bright relative overflow-hidden rounded-3xl p-6 md:p-10">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <motion.div
@@ -148,7 +147,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Module Cards Grid */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-bold text-white">

@@ -1,9 +1,5 @@
 import * as THREE from "three";
 
-/**
- * Creates a crisp glowing text label sprite from an offscreen 2D canvas.
- * Easy to understand and avoids loading external 3D font JSON files.
- */
 export function makeTextSprite(text, options = {}) {
   const {
     fontSize = 36,
@@ -53,9 +49,6 @@ export function makeTextSprite(text, options = {}) {
   return sprite;
 }
 
-/**
- * Disposes Three.js geometries, materials, and textures recursively inside a Group.
- */
 export function clearGroup(group) {
   while (group.children.length > 0) {
     const child = group.children[0];

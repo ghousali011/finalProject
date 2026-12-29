@@ -1,6 +1,3 @@
-// Simple Web Audio API synthesizer for optional subtle tones during step playback.
-// Keeps everything dependency-free and easy to explain.
-
 let audioCtx = null;
 
 function getAudioContext() {
@@ -17,9 +14,6 @@ function getAudioContext() {
   return audioCtx;
 }
 
-/**
- * Plays a short tone whose pitch depends on the given numeric value.
- */
 export function playStepTone(value = 50, type = "compare") {
   const ctx = getAudioContext();
   if (!ctx) return;
@@ -27,7 +21,6 @@ export function playStepTone(value = 50, type = "compare") {
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
 
-  // Map value (0..120) to pleasant musical frequency range (220Hz..880Hz)
   const clamped = Math.max(1, Math.min(120, Number(value) || 40));
   const freq = 220 + (clamped / 120) * 620;
 

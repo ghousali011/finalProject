@@ -13,7 +13,7 @@ import {
 } from "@/algorithms/mst";
 
 export default function MstPage() {
-  const [algo, setAlgo] = useState("prim"); // prim | kruskal
+  const [algo, setAlgo] = useState("prim");
   const [startNode, setStartNode] = useState("A");
 
   const [graph, setGraph] = useState(MST_GRAPH_DEFAULT);

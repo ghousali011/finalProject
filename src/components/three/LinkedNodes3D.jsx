@@ -6,10 +6,6 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { makeTextSprite, clearGroup } from "./threeHelpers";
 
-/**
- * Interactive 3D Memory-Block Stage for Singly/Doubly Linked Lists, Stack, and Queue.
- * Renders glowing 3D node capsules, cylinder/cone pointer arrows, and beacon labels.
- */
 export default function LinkedNodes3D({
   nodes = [],
   mode = "singly",
@@ -156,7 +152,6 @@ export default function LinkedNodes3D({
         mesh.userData = { float: isAct || isNew, baseY: pos.y };
         group.add(mesh);
 
-        // Node value sprite
         const valSprite = makeTextSprite(node.value, {
           fontSize: 42,
           scale: 0.82,
@@ -165,7 +160,6 @@ export default function LinkedNodes3D({
         valSprite.position.set(pos.x, pos.y + 0.08, pos.z + 0.57);
         group.add(valSprite);
 
-        // Pointer badges (HEAD, TAIL, TOP, FRONT, REAR)
         const badges = Object.entries(ptrs || {})
           .filter(([, id]) => id === node.id)
           .map(([k]) => k.toUpperCase());

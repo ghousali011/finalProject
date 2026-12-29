@@ -17,8 +17,8 @@ const PRESETS = {
 };
 
 export default function SortingAndSearchingPage() {
-  const [mode, setMode] = useState("sort"); // 'sort' | 'search'
-  const [viewMode, setViewMode] = useState("bars"); // 'bars' | 'boxes'
+  const [mode, setMode] = useState("sort");
+  const [viewMode, setViewMode] = useState("bars");
   const [sortAlgo, setSortAlgo] = useState("counting");
   const [searchAlgo, setSearchAlgo] = useState("binary");
   const [preset, setPreset] = useState("smallRange");
@@ -115,7 +115,6 @@ export default function SortingAndSearchingPage() {
 
   const stage = (
     <div className="space-y-3">
-      {/* Main Array Representation (3D Vertical Bars OR Array Boxes with Data + Index) */}
       {viewMode === "bars" ? (
         <ArrayBars3D
           array={step.array || array}
@@ -140,10 +139,8 @@ export default function SortingAndSearchingPage() {
         />
       )}
 
-      {/* All Secondary / Auxiliary Arrays Created in Same Frame (Count, Output, Left/Right Subarrays, Buckets) */}
       <AuxArraysPanel auxData={step.auxData} />
 
-      {/* Color Legend */}
       <div className="flex flex-wrap items-center gap-4 px-2 pt-1 text-[11px] text-slate-300">
         <span className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm bg-indigo-500" /> Unsorted

@@ -5,11 +5,6 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { makeTextSprite, clearGroup } from "./threeHelpers";
 
-/**
- * Interactive 3D Weighted/Directed Graph Canvas for BFS, DFS, TopoSort, Bipartite, Prim, & Kruskal.
- * nodes: [{ id, label, x, y, z, state: 'unvisited'|'frontier'|'visited'|'colorA'|'colorB'|'mst', subLabel? }]
- * edges: [{ from, to, weight?, directed?, state: 'default'|'active'|'mst'|'rejected'|'back' }]
- */
 export default function Graph3D({
   nodes = [],
   edges = [],
@@ -100,7 +95,6 @@ export default function Graph3D({
       const posMap = new Map();
       nList.forEach((n) => posMap.set(n.id, new THREE.Vector3(n.x, n.y, n.z || 0)));
 
-      // Edges
       eList.forEach((e) => {
         const a = posMap.get(e.from);
         const b = posMap.get(e.to);
@@ -149,7 +143,6 @@ export default function Graph3D({
         }
       });
 
-      // Nodes
       nList.forEach((n) => {
         const pos = posMap.get(n.id);
         const pal = nodePalette(n.state);

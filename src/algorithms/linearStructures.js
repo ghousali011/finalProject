@@ -1,5 +1,3 @@
-// Simple step generators for Singly Linked List, Doubly Linked List, Stack, and Queue.
-
 let nextNodeId = 100;
 export function makeNode(value) {
   nextNodeId += 1;
@@ -15,18 +13,18 @@ export const LINEAR_INFO = {
       "if index == 0: newNode.next = head; head = newNode",
       "else: walk curr = head for (index - 1) steps",
       "newNode.next = curr.next; curr.next = newNode",
-      "// Delete: prev.next = target.next; delete target",
+      "Delete: prev.next = target.next; delete target",
     ],
   },
   doubly: {
     name: "Doubly Linked List",
     complexity: { best: "O(1) head/tail", average: "O(n)", worst: "O(n)", space: "O(n)" },
     pseudocode: [
-      "newNode = new Node(val)  // data, next, prev",
+      "newNode = new Node(val)",
       "link newNode.next = curr; newNode.prev = curr.prev",
       "update neighbor pointers: prev.next & next.prev",
-      "// Delete: target.prev.next = target.next",
-      "//         target.next.prev = target.prev",
+      "Delete: target.prev.next = target.next",
+      "target.next.prev = target.prev",
     ],
   },
   stack: {
@@ -49,8 +47,6 @@ export const LINEAR_INFO = {
   },
 };
 
-// Storage order is bottom-to-top for stacks and front-to-back otherwise.
-// Links are independent of storage order while an operation is in progress.
 function memory(list, mode) {
   const stack = mode === "stack";
   const first = list[0]?.id ?? null;

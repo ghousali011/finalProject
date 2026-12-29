@@ -3,10 +3,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-/**
- * Interactive 3D glowing holographic data-graph centerpiece on the home hub.
- * Responds to pointer movement and smoothly rotates.
- */
 export default function HeroCore3D() {
   const mountRef = useRef(null);
 
@@ -26,7 +22,6 @@ export default function HeroCore3D() {
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
 
-    // Lighting
     scene.add(new THREE.AmbientLight(0x94a3b8, 1.2));
     const cyanLight = new THREE.PointLight(0x22d3ee, 14, 25);
     cyanLight.position.set(4, 4, 4);
@@ -39,7 +34,6 @@ export default function HeroCore3D() {
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // Outer wireframe icosahedron representing connected graph structure
     const icoGeo = new THREE.IcosahedronGeometry(2.05, 1);
     const wireMat = new THREE.MeshBasicMaterial({
       color: 0x22d3ee,
@@ -50,7 +44,6 @@ export default function HeroCore3D() {
     const wireMesh = new THREE.Mesh(icoGeo, wireMat);
     rootGroup.add(wireMesh);
 
-    // Glowing vertices on the icosahedron
     const posAttr = icoGeo.attributes.position;
     const seen = new Set();
     const nodeGeo = new THREE.SphereGeometry(0.11, 16, 16);
@@ -85,7 +78,6 @@ export default function HeroCore3D() {
       rootGroup.add(sphere);
     }
 
-    // Inner glowing octahedron core
     const coreGeo = new THREE.OctahedronGeometry(0.95, 0);
     const coreMat = new THREE.MeshStandardMaterial({
       color: 0x38bdf8,
@@ -99,7 +91,6 @@ export default function HeroCore3D() {
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     rootGroup.add(coreMesh);
 
-    // Orbiting rings
     const ringGeo = new THREE.TorusGeometry(2.75, 0.025, 12, 80);
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0xa855f7,

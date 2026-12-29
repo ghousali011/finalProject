@@ -14,7 +14,7 @@ import {
 
 export default function GraphsPage() {
   const [presetKey, setPresetKey] = useState("general");
-  const [algo, setAlgo] = useState("bfs"); // bfs | dfs | topo | bipartite
+  const [algo, setAlgo] = useState("bfs");
   const [startNode, setStartNode] = useState("A");
   const [endNode, setEndNode] = useState("");
   const [graph, setGraph] = useState(GRAPH_PRESETS.general);
@@ -117,7 +117,6 @@ export default function GraphsPage() {
         </div>
       )}
 
-      {/* Synced Adjacency List & Adjacency Matrix */}
       <div className="grid max-h-44 grid-cols-1 gap-3 overflow-auto md:grid-cols-2">
         <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-3">
           <div className="mb-1.5 text-xs font-semibold text-cyan-300">

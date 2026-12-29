@@ -170,9 +170,6 @@ button:not(:disabled):hover { filter: brightness(1.13); border-color: var(--acce
 @media (min-width: 951px) {
   .rail[data-compact=false] .brand { font-size: 18px; gap: 6px; padding-left: 2px; }
 }
-
-/* Desktop lessons share the available height between controls and playback.
-   Only oversized data and code panels scroll independently. */
 @media (min-width: 951px) and (min-height: 500px) {
   .studio:has(.lesson) { height: 100dvh; }
   .studio:has(.lesson) footer { padding-block: 4px; font-size: 11px; }

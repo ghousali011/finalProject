@@ -1,4 +1,3 @@
-// Both renderers use the same slots, including a separate work area for loose nodes.
 export function linearLayout(blocks, mode, looseId) {
   const stack = mode === "stack";
   const width = stack ? 420 : Math.max(440, blocks.length * 154);

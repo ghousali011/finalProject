@@ -1,7 +1,3 @@
-// Textbook-clear Minimum Spanning Tree (MST) step generators:
-// 1. Prim's Algorithm (Cut + Minimum Key Edge)
-// 2. Kruskal's Algorithm (Sorted Edges + Disjoint-Set Union-Find)
-
 export const MST_GRAPH_DEFAULT = {
   nodes: [
     { id: "A", label: "A", x: -3.4, y: 1.8, z: 0.3 },
@@ -33,10 +29,10 @@ export const MST_PSEUDOCODE = {
     "  for neighbor v of u: if w(u,v) < key[v]: key[v] = w(u,v); parent[v] = u",
   ],
   kruskal: [
-    "makeSet(v) for every vertex v  // Disjoint-Set Union-Find",
+    "makeSet(v) for every vertex v",
     "sort all edges E in ascending order of weight",
     "for each edge (u, v, w) in sorted E:",
-    "  if find(u) != find(v):  // No cycle",
+    "  if find(u) != find(v):",
     "    MST.add(u, v); union(u, v)",
     "  else: reject edge (forms cycle)",
   ],
@@ -92,7 +88,6 @@ export function generatePrimSteps(graph = MST_GRAPH_DEFAULT, startId = "A") {
   steps.push(makeStep("", `Initialize Prim's at vertex ${startId} with key[${startId}] = 0.`, 0));
 
   for (let step = 0; step < nodes.length; step++) {
-    // Pick min-key vertex not in MST
     let u = null;
     for (const n of nodes) {
       if (!inMst.has(n.id) && (u === null || keys[n.id] < keys[u])) {
@@ -112,7 +107,6 @@ export function generatePrimSteps(graph = MST_GRAPH_DEFAULT, startId = "A") {
       steps.push(makeStep("", `Start MST tree with root ${u}.`, 2));
     }
 
-    // Relax neighbors
     for (const e of edges) {
       const v = e.from === u ? e.to : e.to === u ? e.from : null;
       if (v && !inMst.has(v) && e.weight < keys[v]) {

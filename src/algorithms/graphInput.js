@@ -27,7 +27,6 @@ export function parseGraph(vertexText, edgeText, { weighted = true, directed = f
   }
 
   if (weighted) {
-    // An MST must reach every vertex, regardless of Prim's starting point.
     const reached = new Set([ids[0]]);
     for (const id of reached) {
       for (const next of neighbors.get(id)) reached.add(next);

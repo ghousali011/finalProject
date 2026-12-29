@@ -14,10 +14,6 @@ const STATE_COLORS = {
   discarded: { color: 0x334155, emissive: 0x0f172a },
 };
 
-/**
- * Interactive 3D Bar Stage for Sorting, Searching, and k-Select.
- * Drag to orbit, scroll to zoom, and watch 3D bars glow & pulse smoothly.
- */
 export default function ArrayBars3D({
   array = [],
   comparing = [],
@@ -72,7 +68,6 @@ export default function ArrayBars3D({
     controls.minDistance = 6;
     controls.maxDistance = 26;
 
-    // Studio neon lighting
     scene.add(new THREE.AmbientLight(0xcbd5e1, 1.25));
     const keyLight = new THREE.DirectionalLight(0xd9d6ff, 2.2);
     keyLight.position.set(6, 12, 8);
@@ -81,7 +76,6 @@ export default function ArrayBars3D({
     rimLight.position.set(-8, 5, -6);
     scene.add(rimLight);
 
-    // Stage floor grid
     const stageGrid = new THREE.GridHelper(20, 20, 0x7c6cf4, 0x1e293b);
     stageGrid.position.y = 0;
     stageGrid.material.opacity = 0.35;
@@ -138,7 +132,6 @@ export default function ArrayBars3D({
         mesh.userData = { role, baseY: normHeight / 2 };
         barsGroup.add(mesh);
 
-        // Glowing highlight ring under active bars
         if (role === "comparing" || role === "swapping" || role === "pivot") {
           const ringGeo = new THREE.RingGeometry(barWidth * 0.55, barWidth * 0.78, 24);
           const ringMat = new THREE.MeshBasicMaterial({
@@ -154,7 +147,6 @@ export default function ArrayBars3D({
           barsGroup.add(ring);
         }
 
-        // Value label above bar
         const label = makeTextSprite(val, {
           fontSize: 38,
           scale: Math.min(0.8, spacing * 0.58),
@@ -170,7 +162,6 @@ export default function ArrayBars3D({
         label.position.set(x, normHeight + 0.55, 0);
         barsGroup.add(label);
 
-        // Pointer tags (low, mid, high, pivot, etc.) below bar
         const activePtrs = Object.entries(ptrs || {})
           .filter(([, idx]) => idx === i)
           .map(([name]) => name.toUpperCase());

@@ -19,8 +19,8 @@ function emptyHashState() {
 }
 
 export default function HashingPage() {
-  const [strategy, setStrategy] = useState("chaining"); // chaining | linear | quadratic
-  const [hashMode, setHashMode] = useState("modular"); // modular | universal
+  const [strategy, setStrategy] = useState("chaining");
+  const [hashMode, setHashMode] = useState("modular");
   const [hashState, setHashState] = useState(() => emptyHashState());
   const [keyInput, setKeyInput] = useState("25");
   const [steps, setSteps] = useState(() => [

@@ -19,10 +19,6 @@ function cellStyle(role) {
   }
 }
 
-/**
- * Renders one array as clean boxes showing data inside and index numbers below,
- * plus any active pointer tags (low, mid, high, pivot, i, j, k) above.
- */
 export function ArrayBoxesRow({
   title,
   array = [],
@@ -55,7 +51,6 @@ export function ArrayBoxesRow({
 
           return (
             <div key={idx} className="flex flex-col items-center">
-              {/* Pointer badges above */}
               <div className="mb-1 flex min-h-[16px] items-center justify-center">
                 {ptrTags.length > 0 && (
                   <span className="rounded bg-purple-500/30 px-1.5 py-0.5 font-mono text-[9px] font-bold text-purple-200">
@@ -64,7 +59,6 @@ export function ArrayBoxesRow({
                 )}
               </div>
 
-              {/* Box with Value */}
               <motion.div
                 layout
                 transition={{ type: "spring", stiffness: 320, damping: 24 }}
@@ -75,7 +69,6 @@ export function ArrayBoxesRow({
                 {val === null || val === undefined ? "—" : val}
               </motion.div>
 
-              {/* Index number below */}
               <span className="mt-1 font-mono text-[10px] text-slate-400">[{idx}]</span>
             </div>
           );
@@ -85,10 +78,6 @@ export function ArrayBoxesRow({
   );
 }
 
-/**
- * Renders all secondary/auxiliary arrays and buckets created in the same frame
- * (Merge Left/Right subarrays, Counting Sort Count & Output, Radix/Bucket Buckets & Output).
- */
 export function AuxArraysPanel({ auxData }) {
   if (!auxData) return null;
 

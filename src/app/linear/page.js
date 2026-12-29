@@ -20,7 +20,7 @@ function createInitialNodes() {
 }
 
 export default function LinearStructuresPage() {
-  const [mode, setMode] = useState("singly"); // singly | doubly | stack | queue
+  const [mode, setMode] = useState("singly");
   const [nodes, setNodes] = useState(() => createInitialNodes());
   const [inputValue, setInputValue] = useState("75");
   const [inputIndex, setInputIndex] = useState("1");
@@ -159,7 +159,6 @@ export default function LinearStructuresPage() {
         ))}
       </div>
       {three ? <LinkedNodes3D {...step} nodes={step.blocks} mode={mode} /> : <NodeDiagram step={step} mode={mode} />}
-      {/* Synchronized Array-Index View */}
       <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-3">
         <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
           Sequence · {step.nodes.length} nodes

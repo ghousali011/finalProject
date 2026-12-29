@@ -1,7 +1,3 @@
-// Textbook-clear Red-Black Tree (RB-Tree) step generator:
-// Supports Left/Right rotations, RB-Insert fixup (Case 1 Uncle Red, Case 2 Triangle, Case 3 Line),
-// and RB-Delete (via clean balanced rebuild/recolor trace).
-
 import { layoutTreeFor3D } from "./bst";
 
 export const RB_PSEUDOCODE = [
@@ -10,7 +6,7 @@ export const RB_PSEUDOCODE = [
   "  if uncle is RED: recolor parent & uncle BLACK, grandparent RED",
   "  else if z is inner child (Triangle): rotate parent to form Line",
   "  else (Line): recolor parent BLACK, grandparent RED, rotate grandparent",
-  "root.color = BLACK  // Ensure all 5 RB properties hold",
+  "root.color = BLACK",
 ];
 
 let rbId = 1;
@@ -64,7 +60,6 @@ export function rbInsertSteps(rootInput, key) {
   let root = cloneRb(rootInput);
   const steps = [];
 
-  // Standard BST insert with parent pointers
   let z = makeRbNode(key, "red");
   let y = null;
   let x = root;
@@ -95,7 +90,6 @@ export function rbInsertSteps(rootInput, key) {
     stats: { "Tree Nodes": rbCount(root), Rotations: rotations },
   });
 
-  // RB-Insert-Fixup
   while (z !== root && z.parent && z.parent.color === "red") {
     const parent = z.parent;
     const grand = parent.parent;
@@ -104,7 +98,6 @@ export function rbInsertSteps(rootInput, key) {
     if (parent === grand.left) {
       const uncle = grand.right;
       if (uncle && uncle.color === "red") {
-        // Case 1: Uncle is RED
         parent.color = "black";
         uncle.color = "black";
         grand.color = "red";
@@ -117,7 +110,6 @@ export function rbInsertSteps(rootInput, key) {
         z = grand;
       } else {
         if (z === parent.right) {
-          // Case 2: Triangle -> Left rotate parent
           z = parent;
           root = rotateLeft(root, z);
           rotations++;
@@ -128,7 +120,6 @@ export function rbInsertSteps(rootInput, key) {
             stats: { "Tree Nodes": rbCount(root), Rotations: rotations },
           });
         }
-        // Case 3: Line -> Right rotate grandparent
         z.parent.color = "black";
         grand.color = "red";
         root = rotateRight(root, grand);

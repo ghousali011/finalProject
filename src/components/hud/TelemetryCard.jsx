@@ -12,7 +12,6 @@ export default function TelemetryCard({ complexity = {}, stats = {}, extra = [] 
         <span>Live Complexity & Telemetry</span>
       </div>
 
-      {/* Big-O Complexity Badges */}
       {(complexity.best || complexity.average || complexity.worst || complexity.space) && (
         <div className="mb-3 grid grid-cols-2 gap-2 text-xs">
           {complexity.best && (
@@ -42,7 +41,6 @@ export default function TelemetryCard({ complexity = {}, stats = {}, extra = [] 
         </div>
       )}
 
-      {/* Live Execution Counters */}
       {statEntries.length > 0 && (
         <div className="grid grid-cols-2 gap-2">
           {statEntries.map(([label, val]) => (

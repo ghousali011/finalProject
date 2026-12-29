@@ -1,7 +1,3 @@
-// Textbook-clear Graph Traversal step generators:
-// BFS (Shortest Path), Bipartite Check (2-Coloring), DFS (Discovery/Finish + Edge Classification),
-// and Topological Sort (DAG reverse finish order).
-
 export const GRAPH_PRESETS = {
   general: {
     name: "General Graph (6 Nodes)",
@@ -83,7 +79,7 @@ export const GRAPH_PSEUDOCODE = {
   topo: [
     "run DFS on every unvisited vertex in DAG",
     "when DFS(u) finishes, prepend u to topological order",
-    "// Reverse order of finishing times f[u] is a valid Topological Sort",
+    "Reverse order of finishing times f[u] is a valid Topological Sort",
   ],
   bipartite: [
     "color[start] = PINK (Level 0); queue = [start]",
@@ -292,7 +288,6 @@ export function generateGraphSteps(algo, graph, startId = graph.nodes[0].id, end
     }
 
     const ids = nodes.map(n => n.id);
-    // Reverse finish order puts a sink visited first last, and a source visited last first.
     const order = algo === "topo"
       ? [endId, ...ids.filter(id => id !== startId && id !== endId), startId].filter(Boolean)
       : endId ? [startId] : [startId, ...ids];

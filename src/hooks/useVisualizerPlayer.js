@@ -1,13 +1,12 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
+import { narrate } from "@/utils/narration";
 import { playStepTone } from "@/utils/soundSynth";
 
-/**
- * Shared playback controller hook used by every DSA module.
- * Steps through an array of snapshot objects produced by any algorithm.
- */
-export function useVisualizerPlayer(steps = [], options = {}) {
+const emptySteps = [];
+
+export function useVisualizerPlayer(steps = emptySteps, options = {}) {
   const { initialSpeed = 1, autoPlay = false } = options;
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -15,17 +14,33 @@ export function useVisualizerPlayer(steps = [], options = {}) {
   const [speed, setSpeed] = useState(initialSpeed);
   const [soundEnabled, setSoundEnabled] = useState(false);
 
-  const timerRef = useRef(null);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [voiceError, setVoiceError] = useState(false);
+  const [sequence, setSequence] = useState(steps);
+  const previous = useRef({ step: steps[0], enabled: true });
   const totalSteps = steps.length;
-  const currentStep = totalSteps > 0 ? steps[Math.min(currentIndex, totalSteps - 1)] : null;
+  const currentStep = steps[sequence === steps ? currentIndex : 0];
 
-  // Reset index when a new step sequence is loaded
-  useEffect(() => {
+  if (sequence !== steps) {
+    setSequence(steps);
     setCurrentIndex(0);
     setIsPlaying(autoPlay && steps.length > 1);
-  }, [steps, autoPlay]);
+  }
 
-  // Optional audio feedback whenever step advances
+  useEffect(() => {
+    try {
+      setVoiceEnabled(localStorage.getItem("dsa-voice") !== "off");
+    } catch {}
+  }, []);
+
+  function toggleVoice() {
+    setVoiceError(false);
+    setVoiceEnabled(!voiceEnabled);
+    try {
+      localStorage.setItem("dsa-voice", voiceEnabled ? "off" : "on");
+    } catch {}
+  }
+
   useEffect(() => {
     if (!soundEnabled || !currentStep) return;
     const toneValue =
@@ -37,24 +52,30 @@ export function useVisualizerPlayer(steps = [], options = {}) {
     playStepTone(toneValue, toneType);
   }, [currentIndex, soundEnabled, currentStep]);
 
-  // Auto-advance timer when playing
   useEffect(() => {
-    if (!isPlaying || totalSteps === 0) return;
+    const changed = previous.current.step !== currentStep || !previous.current.enabled;
+    previous.current = { step: currentStep, enabled: voiceEnabled };
+    if (!currentStep || (!isPlaying && !changed)) return;
 
-    if (currentIndex >= totalSteps - 1) {
-      setIsPlaying(false);
-      return;
+    let timer;
+    const advance = () => {
+      if (!isPlaying) return;
+      if (currentIndex + 1 >= totalSteps) setIsPlaying(false);
+      else setCurrentIndex(currentIndex + 1);
+    };
+
+    if (voiceEnabled && currentStep.message) {
+      return narrate(currentStep.message, speed, advance, () => {
+        setVoiceError(true);
+        setVoiceEnabled(false);
+      });
     }
 
-    const delayMs = Math.max(35, Math.round(550 / speed));
-    timerRef.current = setTimeout(() => {
-      setCurrentIndex((prev) => Math.min(prev + 1, totalSteps - 1));
-    }, delayMs);
-
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, [isPlaying, currentIndex, totalSteps, speed]);
+    if (isPlaying) {
+      timer = setTimeout(advance, 550 / speed);
+      return () => clearTimeout(timer);
+    }
+  }, [currentStep, currentIndex, totalSteps, isPlaying, speed, voiceEnabled]);
 
   const play = useCallback(() => {
     if (totalSteps === 0) return;
@@ -103,6 +124,9 @@ export function useVisualizerPlayer(steps = [], options = {}) {
     setSpeed,
     soundEnabled,
     setSoundEnabled,
+    voiceEnabled,
+    voiceError,
+    toggleVoice,
     play,
     pause,
     togglePlay,
